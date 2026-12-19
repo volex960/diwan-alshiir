@@ -550,13 +550,24 @@ function F(obj){ const f={}; for(const k in obj){ const v=obj[k];
   else f[k]={stringValue:String(v)};
 } return f; }
 
+function cleanBody(b){
+  var lines=(b||'').split('\n'), out=[];
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i], t=l.trim();
+    if(!t) continue;
+    if(t.indexOf('المؤلف')>=0 || t.indexOf('ملاحظات:')>=0 || t.indexOf('تنزيل بصيغة')>=0 || t.indexOf('ويكي مصدر')>=0) continue;
+    out.push(l);
+  }
+  return out.join('\n');
+}
+
 const Store = {
   poems:[], sections:[], poets:[], settings:{}, loaded:false,
   async all(){
     const [p,s,w,st] = await Promise.all([
       get('poems'), get('sections'), get('poets'), getOne('settings','site')
     ]);
-    this.poems = p.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+    this.poems = p.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>{ x.body=cleanBody(x.body); return x; });
     this.sections = s.sort((a,b)=>(a.order||99)-(b.order||99));
     this.poets = w;
     this.settings = st||{};
@@ -780,7 +791,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1500';
+const BUILD = '2026-12-19-1502';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
