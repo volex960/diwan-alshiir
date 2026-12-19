@@ -114,6 +114,12 @@ nav.main a:hover,nav.main a.on{background:rgba(201,162,39,.16);color:#fff;opacit
 .srcs a{color:#8a6d1f;text-decoration:underline}
 .secdesc{max-width:720px;color:#4a4237;font-size:1rem;line-height:1.9;margin:-6px 0 24px}
 @media(max-width:600px){.rights{font-size:.8rem;line-height:1.8}}
+@media(max-width:700px){
+  .hsearch input{min-height:44px}
+  footer.site a{min-height:44px;display:flex;align-items:center;padding:0}
+  .readbar .fbtn{min-height:40px}
+  .hdr input,.hdr .btn{min-height:44px}
+}
 .ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:18px auto 0;opacity:.85}
 .ornament span{height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
@@ -195,6 +201,26 @@ footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
 footer.site h4{font-family:"Amiri",serif;color:#fff;font-size:1.15rem;margin:0 0 10px}
 footer.site a{color:#cfc4ae;font-size:.9rem;display:block;padding:3px 0}
 footer.site a:hover{color:var(--gold2)}
+#cover{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(1000px 500px at 50% -10%,rgba(201,162,39,.28),transparent 60%),linear-gradient(160deg,#14100c,#241c12 55%,#14100c);color:#f6efdf;transition:opacity .5s ease,visibility .5s}
+#cover.off{opacity:0;visibility:hidden;pointer-events:none}
+.cov-in{padding:34px 22px;max-width:560px}
+.cov-top{letter-spacing:6px;font-size:.72rem;color:#c9a227;font-weight:700}
+.cov-logo{width:86px;height:86px;margin:22px auto 10px;border-radius:50%;border:2px solid #c9a227;display:flex;align-items:center;justify-content:center;font-family:"Amiri",serif;font-size:2.6rem;color:#e6c65c;box-shadow:0 0 0 6px rgba(201,162,39,.08)}
+.cov-title{font-family:"Amiri",serif;font-size:clamp(2.6rem,10vw,4.4rem);margin:6px 0 0;letter-spacing:1px}
+.cov-sub{letter-spacing:8px;font-size:.78rem;color:#c9a227;margin-top:8px}
+.cov-line{display:flex;align-items:center;justify-content:center;gap:12px;color:#c9a227;margin:20px 0 14px}
+.cov-line span{height:1px;width:70px;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.cov-tag{color:#d9cfbb;font-size:1rem;line-height:1.9;margin:0 auto;max-width:420px}
+.cov-btn{margin-top:28px;border:0;border-radius:999px;background:linear-gradient(145deg,#e6c65c,#c9a227);color:#1a1409;font-family:inherit;font-weight:800;font-size:1.05rem;padding:15px 44px;cursor:pointer;min-height:52px;box-shadow:0 18px 40px -18px rgba(201,162,39,.8)}
+.cov-foot{margin-top:26px;font-size:.78rem;color:#8d8271;letter-spacing:2px}
+.pfbox{background:#fbf7ee;border:1px solid #e6dcc6;border-radius:12px;padding:10px;margin:0 0 12px}
+.pfhead{font-weight:700;color:#5c5142;font-size:.9rem;margin-bottom:8px}
+.pfrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed #e6dcc6;flex-wrap:wrap}
+.pfrow:first-of-type{border-top:0}
+.pftxt{font-size:.92rem;color:#3f372c}
+.pftxt s{color:#a08f70}
+.pflab{color:#8a6d1f;font-size:.78rem}
+.pfbtns{display:flex;gap:6px}
 .takedown{text-align:center;color:#b9ae9a;font-size:.82rem;padding:14px 0 4px;border-top:1px solid #2a2318;margin-top:10px}
 .copy{margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;text-align:center;font-size:.82rem;color:#a99e8a}
 .copy b{color:var(--gold2)}
@@ -244,6 +270,18 @@ footer.site a:hover{color:var(--gold2)}
 
 <div class="ticker"><div class="lbl">آخر الشعر الجديد</div><div class="track"><div class="inner" id="ticker">…</div></div></div>
 
+<div id="cover">
+  <div class="cov-in">
+    <div class="cov-top">مجلة شعرية رقمية</div>
+    <div class="cov-logo">د</div>
+    <h1 class="cov-title">ديوان الشعر</h1>
+    <div class="cov-sub">DIWAN AL-SHI‘R</div>
+    <div class="cov-line"><span></span>❖<span></span></div>
+    <p class="cov-tag">كل شاعر يفتح ديوانه، وكل قصيدة تُقرأ باسم صاحبها</p>
+    <button class="cov-btn" onclick="Cover.enter()">ادخل الموقع</button>
+    <div class="cov-foot">قصائد · أقسام · دواوين شعراء</div>
+  </div>
+</div>
 <main id="app"></main>
 
 <footer class="site">
@@ -263,6 +301,8 @@ footer.site a:hover{color:var(--gold2)}
         <a href="#/poets">الكتّاب</a>
         <a href="#/about">عن الموقع</a>
         <a href="#/join">للشعراء</a>
+        <a href="#/how">كيف تنشر</a>
+        <a href="#/contact">اتصل بنا</a>
         <a href="#/privacy">الخصوصية</a>
         <a href="#/terms">الشروط</a>
         <a href="#/dashboard" id="footdash">لوحة الشاعر</a>
@@ -299,6 +339,8 @@ footer.site a:hover{color:var(--gold2)}
     <label class="f">عنوان القصيدة<input id="pTitle" required maxlength="120"/></label>
     <label class="f">القسم<select id="pSection" required></select></label>
     <label class="f">نص القصيدة<textarea id="pBody" required placeholder="اكتب القصيدة هنا… كل سطر كما تريده أن يظهر"></textarea></label>
+    <div style="margin:-4px 0 10px"><button type="button" class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Proof.run()">تصحيح لغوي</button></div>
+    <div id="pProof"></div>
     <button class="btn" type="submit">إرسال للمراجعة</button>
     <div id="pMsg" class="hint" style="color:#8c2b2b"></div>
   </form>
@@ -364,6 +406,63 @@ async function getOne(col,id){
 }
 
 /* ================= UI ================= */
+const Proof = {
+  dict: {'ان':'أن','اذا':'إذا','الي':'إلى','علي':'على','الذى':'الذي','التى':'التي','هاذا':'هذا','هذة':'هذه','انت':'أنت','انا':'أنا','لاكن':'لكن','انشاء':'إنشاء','هؤلا':'هؤلاء','اولائك':'أولئك','مسؤل':'مسؤول','شئ':'شيء','شئون':'شؤون','مدرسه':'مدرسة','حياه':'حياة','صلاه':'صلاة','قصه':'قصة','كلمه':'كلمة','معلمه':'معلمة','جميله':'جميلة','كبيره':'كبيرة','صغيره':'صغيرة','مشكله':'مشكلة','تجربه':'تجربة','فكره':'فكرة','صوره':'صورة','لحظه':'لحظة','دمعه':'دمعة','ابتسامه':'ابتسامة'},
+  items: [],
+  check(text){
+    const out = [];
+    const add = (start, end, to, label) => out.push({start:start, end:end, from:text.slice(start,end), to:to, label:label});
+    let m;
+    const re1 = /\s+([،؛؟!])/g;
+    while((m = re1.exec(text))){ add(m.index, m.index + m[0].length, m[1], 'مسافة قبل علامة ترقيم'); }
+    const re2 = /([،؛؟])(?=[^\s])/g;
+    while((m = re2.exec(text))){ add(m.index + m[0].length, m.index + m[0].length, ' ', 'مسافة بعد علامة الترقيم'); }
+    const re3 = / {2,}/g;
+    while((m = re3.exec(text))){ add(m.index, m.index + m[0].length, ' ', 'مسافات مزدوجة'); }
+    const re4 = /[,;?]/g;
+    while((m = re4.exec(text))){
+      const a = text[m.index-1] || '', b = text[m.index+1] || '';
+      if(/[\u0600-\u06FF]/.test(a) && /[\u0600-\u06FF]/.test(b)){ add(m.index, m.index+1, m[0] === ',' ? '،' : (m[0] === ';' ? '؛' : '؟'), 'علامة ترقيم إنجليزية'); }
+    }
+    const words = [];
+    const re5 = /[\u0600-\u06FF]+/g;
+    while((m = re5.exec(text))){ words.push({w:m[0], i:m.index}); }
+    for(const t of words){ if(this.dict[t.w]) add(t.i, t.i + t.w.length, this.dict[t.w], 'إملاء'); }
+    for(let k = 1; k < words.length; k++){ if(words[k].w === words[k-1].w){ add(words[k].i, words[k].i + words[k].w.length, '', 'تكرار كلمة'); } }
+    out.sort((a,b) => a.start - b.start);
+    return out;
+  },
+  run(){
+    const ta = $('#pBody'), box = $('#pProof');
+    if(!ta || !box) return;
+    this.items = this.check(ta.value);
+    if(!this.items.length){ box.innerHTML = '<div class="hint" style="color:#2c6b3f;margin:0 0 10px">مفيش ملاحظات — النص سليم.</div>'; return; }
+    box.innerHTML = '<div class="pfbox"><div class="pfhead">اقتراحات (' + this.items.length + ')</div>' +
+      this.items.map((it, i) => '<div class="pfrow"><div class="pftxt"><s>' + esc(it.from || '∅') + '</s> ← <b>' + esc(it.to || 'حذف') + '</b> <span class="pflab">' + esc(it.label) + '</span></div>' +
+      '<div class="pfbtns"><button type="button" class="btn sm" onclick="Proof.apply(' + i + ')">موافق</button><button type="button" class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Proof.skip(' + i + ')">تجاهل</button></div></div>').join('') +
+      '</div>';
+  },
+  apply(i){
+    const it = this.items[i]; if(!it) return;
+    const ta = $('#pBody');
+    ta.value = ta.value.slice(0, it.start) + it.to + ta.value.slice(it.end);
+    this.run();
+  },
+  skip(i){ this.items.splice(i, 1); this.run(); }
+};
+const Cover = {
+  init(){
+    const c = $('#cover'); if(!c) return;
+    let seen = false;
+    try{ seen = sessionStorage.getItem('diwan_cover') === '1'; }catch(e){}
+    if(seen) c.classList.add('off');
+  },
+  enter(){
+    const c = $('#cover'); if(!c) return;
+    c.classList.add('off');
+    try{ sessionStorage.setItem('diwan_cover', '1'); }catch(e){}
+  }
+};
 const UI = {
   toast(msg){ const t=$('#toast div'); t.textContent=msg; t.classList.add('on'); clearTimeout(this._t); this._t=setTimeout(()=>t.classList.remove('on'),3200); },
   open(id){ $('#'+id).classList.add('on'); },
@@ -751,6 +850,7 @@ const App = {
     Auth.restore(); $('#yr').textContent=new Date().getFullYear();
     try{ await Store.all(); }catch(e){ $('#app').innerHTML='<div class="wrap"><div class="empty">تعذّر تحميل الديوان — تحقّق من الاتصال.</div></div>'; }
     this.ticker(); this.footsecs();
+    Cover.init();
     window.addEventListener('hashchange',()=>this.route());
     this.route();
     $('#q').addEventListener('input',e=>{ const v=e.target.value.trim(); if(v){ location.hash='#/search/'+encodeURIComponent(v); } });
@@ -784,6 +884,8 @@ const App = {
     if(kind==='privacy'){ return this.privacy(); }
     if(kind==='terms'){ return this.terms(); }
     if(kind==='join'){ return this.join(); }
+    if(kind==='how'){ return this.how(); }
+    if(kind==='contact'){ return this.contact(); }
     if(kind==='dashboard'){ UI.setNav('/dashboard'); return Dash.render(); }
     if(kind==='admin'){ return Admin.render(); }
     if(kind==='search'){ return this.search(decodeURIComponent(arg||'')); }
@@ -948,6 +1050,28 @@ const App = {
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">لا نبيع بياناتك ولا نشاركها مع أي جهة للإعلان. التخزين وتسجيل الدخول يعتمدان على خدمة Firebase من Google، وهي تحتفظ بالبيانات على سيرفراتها وفق سياساتها.</p>
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">القصائد التي ترسلها وتُقبل للنشر تصبح ظاهرة لكل زائر للموقع. أي قصيدة لم تُنشر بعد تظهر لك وحدك ولإدارة الموقع.</p>
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">تقدر تطلب حذف حسابك وقصائدك في أي وقت بالتواصل مع إدارة الموقع، ونحذفها خلال مدة معقولة.</p>
+    </div></div></section>`;
+  },
+  how(){
+    UI.setNav('/how');
+    $('#app').innerHTML = `<section class="block"><div class="wrap"><div class="poemwrap">
+      <h1>كيف تنشر</h1>
+      <div class="dt">من التسجيل للنشر في ٣ خطوات</div>
+      <p style="font-size:1.05rem;line-height:2.2;color:#3f372c"><b>١. سجّل حسابك.</b> اضغط «افتح ديوانك مجانًا»، اكتب اسمك كما تحب أن يظهر على قصائدك، وبريدك وكلمة مرور.</p>
+      <p style="font-size:1.05rem;line-height:2.2;color:#3f372c"><b>٢. اكتب قصيدتك.</b> من «لوحتي» اضغط «+ قصيدة جديدة»، اكتب العنوان، اختر القسم، واكتب النص. تقدر تستخدم زرار «تصحيح لغوي» قبل الإرسال.</p>
+      <p style="font-size:1.05rem;line-height:2.2;color:#3f372c"><b>٣. انتظر المراجعة.</b> القصيدة تروح للإدارة، وبعد الموافقة تظهر في القسم وفي صفحتك، وتوصل لقرّاء الديوان.</p>
+      <p style="font-size:1.05rem;line-height:2.2;color:#3f372c">لو حصلت مشكلة في التسجيل أو النشر، <a href="#/contact" style="color:#8a6d1f">كلّمنا من هنا</a>.</p>
+      <div style="margin-top:18px;text-align:center"><button class="btn" onclick="Auth.open('up')">افتح ديوانك مجانًا</button></div>
+    </div></div></section>`;
+  },
+  contact(){
+    UI.setNav('/contact');
+    $('#app').innerHTML = `<section class="block"><div class="wrap"><div class="poemwrap">
+      <h1>اتصل بنا</h1>
+      <div class="dt">إدارة ديوان الشعر</div>
+      <p style="font-size:1.05rem;line-height:2.2;color:#3f372c">لأي سؤال عن النشر أو الحساب، أو لو أنت صاحب عمل وعايز نشيله من الموقع:</p>
+      <p style="font-size:1.15rem;line-height:2.2;color:#3f372c"><a href="mailto:ahmedalghazali215@gmail.com" style="color:#8a6d1f;font-weight:700">ahmedalghazali215@gmail.com</a></p>
+      <p style="font-size:1rem;line-height:2.1;color:#5c5142">بنجاوب في نفس اليوم في الغالب. اكتب في عنوان الرسالة: «استفسار» أو «طلب إزالة محتوى».</p>
     </div></div></section>`;
   },
   join(){
