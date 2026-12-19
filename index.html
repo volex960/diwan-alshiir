@@ -791,7 +791,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1502';
+const BUILD = '2026-12-19-1505';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1665,12 +1665,41 @@ const App = {
     </div></div></section>`;
   },
   search(q){
-    const s=q.toLowerCase();
-    const list = Store.poems.filter(p=>(p.title||'').toLowerCase().includes(s)||(p.body||'').toLowerCase().includes(s)||(p.authorName||'').toLowerCase().includes(s));
+    UI.setNav('/search');
+    const secs = Store.sections;
+    const poets = Store.poets.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
     $('#app').innerHTML = `<section class="block"><div class="wrap">
-      <div class="shead"><h2>نتائج البحث: ${esc(q)}</h2><span class="more">${list.length}</span></div>
-      <div class="grid poems">${list.map(p=>this.card(p)).join('') || '<div class="empty">لا توجد نتائج.</div>'}</div>
+      <div class="shead"><h2>بحث متقدم</h2><span class="more" id="rcount"></span></div>
+      <div class="card" style="padding:16px;margin-bottom:18px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+          <label class="f">كلمة أو بيت<input id="aq" value="${esc(q||'')}" placeholder="اكتب كلمة من العنوان أو النص"/></label>
+          <label class="f">القسم<select id="as"><option value="">كل الأقسام</option>${secs.map(x=>`<option value="${esc(x.slug)}">${esc(x.name)}</option>`).join('')}</select></label>
+          <label class="f">الشاعر<select id="ap"><option value="">كل الشعراء</option>${poets.map(x=>`<option value="${esc(x.id)}">${esc(x.name||'')}</option>`).join('')}</select></label>
+          <label class="f">الترتيب<select id="ao"><option value="new">الأحدث</option><option value="old">الأقدم</option><option value="az">أبجديًا بالعنوان</option><option value="len">الأطول</option></select></label>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm" onclick="App.runSearch()">ابحث</button><button class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="App.runSearch(true)">مسح</button></div>
+      </div>
+      <div class="grid poems" id="aresults"></div>
     </div></section>`;
+    this.runSearch();
+  },
+  runSearch(clear){
+    if(clear){ if($('#aq'))$('#aq').value=''; if($('#as'))$('#as').value=''; if($('#ap'))$('#ap').value=''; if($('#ao'))$('#ao').value='new'; }
+    const q=($('#aq')?$('#aq').value:'').trim().toLowerCase();
+    const sec=$('#as')?$('#as').value:'', poet=$('#ap')?$('#ap').value:'', ord=$('#ao')?$('#ao').value:'new';
+    let list = Store.poems.filter(p=>{
+      if(sec && p.section!==sec) return false;
+      if(poet && p.authorUid!==poet) return false;
+      if(!q) return true;
+      return ((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')).toLowerCase().includes(q);
+    });
+    if(ord==='old') list.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
+    else if(ord==='az') list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ar'));
+    else if(ord==='len') list.sort((a,b)=>(b.body||'').length-(a.body||'').length);
+    else list.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+    const box=$('#aresults'); if(!box) return;
+    box.innerHTML = list.map(p=>this.card(p)).join('') || '<div class="empty">لا توجد نتائج مطابقة.</div>';
+    const rc=$('#rcount'); if(rc) rc.textContent = list.length+' نتيجة';
   },
   share(id){
     const url = location.origin + location.pathname + '#/poem/' + id;
