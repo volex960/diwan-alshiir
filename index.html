@@ -765,6 +765,13 @@ const App = {
             <small>${Store.poems.filter(p=>p.section===s.slug).length} قصيدة</small></a>`).join('') || '<div class="empty">لا توجد أقسام بعد.</div>'}
         </div>
       </div></section>
+      <section class="block" style="padding-bottom:0"><div class="wrap">
+        <div class="grid sections" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <div class="card sec"><div class="glyph">١</div><b>سجّل حسابك</b><small>بريد وكلمة مرور، في دقيقة</small></div>
+          <div class="card sec"><div class="glyph">٢</div><b>اكتب قصيدتك</b><small>عنوان، قسم، ونص القصيدة</small></div>
+          <div class="card sec"><div class="glyph">٣</div><b>تظهر في ديوانك</b><small>بعد مراجعة سريعة، باسمك</small></div>
+        </div>
+      </div></section>
       <section class="block" style="background:var(--cream2)"><div class="wrap">
         <div class="shead"><h2>آخر الشعر الجديد</h2><span class="more">${Store.poems.length} قصيدة</span></div>
         <div class="grid poems">${latest.map(p=>this.card(p)).join('') || '<div class="empty">لم تُنشر قصائد بعد.</div>'}</div>
