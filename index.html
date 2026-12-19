@@ -861,7 +861,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-2005';
+const BUILD = '2026-12-19-2030';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1521,11 +1521,23 @@ const App = {
     UI.setNav('/sections');
     const sec = Store.sections.find(s=>s.slug===slug)||{name:slug};
     const list = Store.poems.filter(p=>p.section===slug);
+    this._list = list; this._shown = 24;
+    const left = Math.max(0, list.length - 24);
     $('#app').innerHTML = `<section class="block"><div class="wrap">
       <div class="shead"><h2>${esc(sec.name)}</h2><span class="more">${list.length} قصيدة</span></div>
       ${sec.desc?`<p class="secdesc">${esc(sec.desc)}</p>`:''}
-      <div class="grid poems">${list.map(p=>this.card(p)).join('') || '<div class="empty">لا توجد قصائد في هذا القسم بعد.</div>'}</div>
+      <div class="grid poems" id="secgrid">${list.slice(0,24).map(p=>this.card(p)).join('') || '<div class="empty">لا توجد قصائد في هذا القسم بعد.</div>'}</div>
+      <div id="secmore" style="text-align:center;margin:24px 0">${left>0?`<button class="btn" onclick="App.moreSec()">عرض المزيد (${left})</button>`:''}</div>
     </div></section>`;
+  },
+  moreSec(){
+    const g=$('#secgrid'); if(!g || !this._list) return;
+    const next = this._list.slice(this._shown, this._shown+24);
+    g.insertAdjacentHTML('beforeend', next.map(p=>this.card(p)).join(''));
+    this._shown += 24;
+    const left = Math.max(0, this._list.length - this._shown);
+    const box = $('#secmore');
+    if(box) box.innerHTML = left>0 ? `<button class="btn" onclick="App.moreSec()">عرض المزيد (${left})</button>` : '';
   },
   poem(id){
     const p = Store.poems.find(x=>x.id===id);
