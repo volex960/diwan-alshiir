@@ -584,10 +584,16 @@ const Store = {
   }
 };
 async function get(col){
-  const r = await fetch(`${FS}/${col}?key=${CFG.apiKey}&pageSize=300`);
-  if(!r.ok) throw new Error('فشل تحميل '+col);
-  const j = await r.json();
-  return (j.documents||[]).map(toDoc);
+  let out=[], token='';
+  for(let i=0;i<20;i++){
+    const r = await fetch(`${FS}/${col}?key=${CFG.apiKey}&pageSize=300${token?('&pageToken='+encodeURIComponent(token)):''}`);
+    if(!r.ok) throw new Error('فشل تحميل '+col);
+    const j = await r.json();
+    out = out.concat((j.documents||[]).map(toDoc));
+    if(!j.nextPageToken) break;
+    token = j.nextPageToken;
+  }
+  return out;
 }
 async function getOne(col,id){
   const r = await fetch(`${FS}/${col}/${id}?key=${CFG.apiKey}`);
@@ -800,7 +806,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1540';
+const BUILD = '2026-12-19-1555';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
