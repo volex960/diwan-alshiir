@@ -341,6 +341,7 @@ footer.site a:hover{color:var(--gold2)}
       <a href="#/sections" data-r="/sections">الأقسام</a>
       <a href="#/poets" data-r="/poets">الدواوين</a>
       <a href="#/about" data-r="/about">عن الموقع</a>
+      <a href="#/chat" data-r="/chat">مجلس الديوان</a>
     </nav>
     <div class="hact">
       <div class="searchbox"><input id="q" placeholder="ابحث عن قصيدة…" aria-label="بحث"/></div>
@@ -393,6 +394,7 @@ footer.site a:hover{color:var(--gold2)}
         <a href="#/poets">الكتّاب</a>
         <a href="#/about">عن الموقع</a>
         <a href="#/join">للشعراء</a>
+        <a href="#/chat">مجلس الديوان</a>
         <a href="#/how">كيف تنشر</a>
         <a href="#/contact">اتصل بنا</a>
         <a href="#/privacy">الخصوصية</a>
@@ -702,7 +704,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1410';
+const BUILD = '2026-12-19-1413';
 const Cover = {
   init(){
     const c = $('#cover'); if(!c) return;
@@ -1175,6 +1177,7 @@ const App = {
     if(kind==='terms'){ return this.terms(); }
     if(kind==='join'){ return this.join(); }
     if(kind==='how'){ return this.how(); }
+    if(kind==='chat'){ return Chat.page(); }
     if(kind==='contact'){ return this.contact(); }
     if(kind==='dashboard'){ UI.setNav('/dashboard'); return Dash.render(); }
     if(kind==='admin'){ return Admin.render(); }
