@@ -550,6 +550,15 @@ function F(obj){ const f={}; for(const k in obj){ const v=obj[k];
   else f[k]={stringValue:String(v)};
 } return f; }
 
+function normAr(t){
+  return (t||'')
+    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/\u0649/g,'\u064A')
+    .toLowerCase();
+}
+
 function cleanBody(b){
   var lines=(b||'').split('\n'), out=[];
   for(var i=0;i<lines.length;i++){
@@ -791,7 +800,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1505';
+const BUILD = '2026-12-19-1507';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1685,13 +1694,13 @@ const App = {
   },
   runSearch(clear){
     if(clear){ if($('#aq'))$('#aq').value=''; if($('#as'))$('#as').value=''; if($('#ap'))$('#ap').value=''; if($('#ao'))$('#ao').value='new'; }
-    const q=($('#aq')?$('#aq').value:'').trim().toLowerCase();
+    const q=($('#aq')?$('#aq').value:'').trim();
     const sec=$('#as')?$('#as').value:'', poet=$('#ap')?$('#ap').value:'', ord=$('#ao')?$('#ao').value:'new';
     let list = Store.poems.filter(p=>{
       if(sec && p.section!==sec) return false;
       if(poet && p.authorUid!==poet) return false;
       if(!q) return true;
-      return ((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')).toLowerCase().includes(q);
+      return normAr((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')).includes(normAr(q));
     });
     if(ord==='old') list.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
     else if(ord==='az') list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ar'));
