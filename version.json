@@ -1,1 +1,8 @@
-{"versionCode": 13, "versionName": "1.10.0", "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.10.0.apk", "notes": "v1.10.0 — صور الشعراء الحقيقية + نوافذ بهوية الديوان + صفحة تحميل كاملة", "build": "2026-12-19-1600"}
+{
+ "versionCode": 13,
+ "versionName": "1.10.0",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.10.0.apk",
+ "notes": "v1.10.0 — صور الشعراء الحقيقية + نوافذ بهوية الديوان + صفحة تحميل كاملة",
+ "build": "2026-12-19-1940",
+ "site": "1"
+}
