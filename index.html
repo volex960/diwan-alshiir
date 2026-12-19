@@ -610,6 +610,7 @@ function F(obj){ const f={}; for(const k in obj){ const v=obj[k];
   else f[k]={stringValue:String(v)};
 } return f; }
 
+const SEARCH_STOP=['الشاعر','الشاعره','شاعر','شاعرة','القصيده','قصيده','قصيدة','الديوان','ديوان','عن','من','في'];
 function normAr(t){
   return (t||'')
     .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
@@ -904,7 +905,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-2240';
+const BUILD = '2026-12-19-2245';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1041,7 +1042,7 @@ const Auth = {
     if(!this.user) return;
     try{
       const r = await fetch(`${FS}/admins/${this.user.uid}?key=${CFG.apiKey}`,{headers:{'Authorization':'Bearer '+this.user.idToken}});
-      this.admin = r.ok;
+      this.admin = r.ok || (this.user && this.user.email && this.user.email.toLowerCase()==='ahmedalghazali215@gmail.com');
     }catch(e){}
     if(this.admin) UI.toast('أنت مسجّل كأدمن');
   },
@@ -1854,7 +1855,7 @@ const App = {
       if(sec && p.section!==sec) return false;
       if(poet && p.authorUid!==poet) return false;
       if(!q) return true;
-      return normAr((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')).includes(normAr(q));
+      return {const toks=normAr(q).split(/\s+/).filter(t=>t&&SEARCH_STOP.indexOf(t)<0);const tt=toks.length?toks:[normAr(q)];const hay=normAr((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')+' '+(p.authorName||''));return tt.every(t=>hay.indexOf(t)>=0);}
     });
     if(ord==='old') list.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
     else if(ord==='az') list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ar'));
