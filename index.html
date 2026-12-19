@@ -627,9 +627,17 @@ function cleanBody(b){
 const Store = {
   poems:[], sections:[], poets:[], settings:{}, pmap:{}, loaded:false,
   async all(){
-    const [p,s,w,st] = await Promise.all([
-      get('poems'), get('sections'), get('poets'), getOne('settings','site')
-    ]);
+    let p,s,w,st;
+    try{
+      [p,s,w,st] = await Promise.all([
+        get('poems'), get('sections'), get('poets'), getOne('settings','site')
+      ]);
+      if(!p || !p.length) throw new Error('empty');
+      this.source = 'live';
+    }catch(e){
+      const j = await fetch('snapshot.json?v=' + BUILD).then(r=>r.json());
+      p = j.poems||[]; s = j.sections||[]; w = j.poets||[]; st = {}; this.source = 'snapshot';
+    }
     this.poems = p.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>{ x.body=cleanBody(x.body); return x; });
     this.sections = s.sort((a,b)=>(a.order||99)-(b.order||99));
     this.poets = w.map(x=>{ if(x.photo && x.photo.indexOf('poets/')===0) x.photo='https://volex960.github.io/diwan-alshiir/'+x.photo; return x; });
@@ -861,7 +869,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-2030';
+const BUILD = '2026-12-19-2125';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
