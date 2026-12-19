@@ -470,7 +470,7 @@ footer.site a:hover{color:var(--gold2)}
     <div id="forgotRow" style="text-align:left;margin:-6px 0 10px"><a href="#" onclick="Auth.forgot();return false" style="color:#8a6d1f;font-size:.85rem">نسيت كلمة المرور؟</a></div>
     <button class="btn" id="auBtn" type="submit">دخول</button>
     <div id="auMsg" class="hint" style="color:#8c2b2b"></div>
-    <div style="display:none" id="gwrap"><button type="button" class="btn ghost" style="width:100%;color:#14100c;border-color:#ddd2bd" onclick="Auth.google()">الدخول بحساب Google</button></div>
+    <div style="display:none;margin-top:10px;text-align:center" id="gwrap"><div id="gbtn" style="display:flex;justify-content:center"></div></div>
   </form>
 </div></div>
 
@@ -766,7 +766,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1438';
+const BUILD = '2026-12-19-1455';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -834,7 +834,7 @@ const Auth = {
     if(el) el.innerHTML = html;
     if(mm) mm.innerHTML = html;
   },
-  open(mode){ this.tab(mode); UI.open('authModal'); },
+  open(mode){ this.tab(mode); UI.open('authModal'); if(mode==='in'&&CFG.googleClientId) setTimeout(()=>this.google(),350); },
   async forgot(){
     const email=$('#auEmail').value.trim();
     const msg=$('#auMsg');
@@ -909,8 +909,8 @@ const Auth = {
   },
   google(){
     if(!CFG.googleClientId){ UI.toast('الدخول بجوجل غير مفعّل بعد'); return; }
-    const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client';
-    s.onload=()=>{
+    const doRender=()=>{
+      const box=$('#gbtn'); if(!box) return;
       google.accounts.id.initialize({client_id:CFG.googleClientId, callback: async (resp)=>{
         try{
           const r = await fetch(`${IDP}:signInWithIdp?key=${CFG.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -919,9 +919,12 @@ const Auth = {
           this.save(j); UI.close('authModal'); UI.toast('تم الدخول بجوجل'); await this.checkAdmin(); App.route();
         }catch(e){ $('#auMsg').textContent='تعذّر الدخول بجوجل'; }
       }});
-      google.accounts.id.prompt();
+      box.innerHTML='';
+      google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:280,locale:'ar'});
     };
-    document.head.appendChild(s);
+    if(window.google&&google.accounts&&google.accounts.id){ doRender(); return; }
+    const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client';
+    s.onload=doRender; document.head.appendChild(s);
   }
 };
 
