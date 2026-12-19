@@ -346,6 +346,8 @@ html.dark .site{background:#0d0b07}
 .dnav a{display:flex;align-items:center;gap:10px;color:#e4d9c4;padding:13px 18px;font-size:.98rem;border-bottom:1px solid #1e1810}
 .dnav a .di{width:20px;text-align:center;opacity:.9;font-size:.95rem}
 .dnav a.on{background:rgba(201,162,39,.14);color:#fff;border-inline-start:3px solid var(--gold)}
+.drawer-dl{display:block;margin:12px 18px 4px;background:var(--gold);color:var(--ink);text-align:center;font-weight:700;font-size:14px;padding:12px 10px;border-radius:12px;text-decoration:none}
+.nav a.dl,.main a.dl{background:var(--gold);color:var(--ink)!important;border-radius:10px;padding:7px 12px;font-weight:700}
 .mauth{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px 12px;border-bottom:1px solid rgba(201,162,39,.18)}
 .mauth .btn{flex:1 1 0;justify-content:center;text-align:center;min-width:0}
 @media(min-width:821px){ .drawer{width:330px} }
@@ -429,6 +431,7 @@ html.dark .site{background:#0d0b07}
       <a href="#/poets" data-r="/poets">الدواوين</a>
       <a href="#/about" data-r="/about">عن الموقع</a>
       <a href="#/chat" data-r="/chat">مجلس الديوان</a>
+      <a href="download.html" class="dl">⬇ تحميل التطبيق</a>
     </nav>
     <div class="hact">
       <div class="searchbox"><input id="q" placeholder="ابحث عن قصيدة…" aria-label="بحث"/></div>
@@ -443,6 +446,7 @@ html.dark .site{background:#0d0b07}
     <div class="dhead"><b>ديوان الشعر</b><button class="dx" onclick="UI.menu(false)" aria-label="إغلاق">×</button></div>
     <div class="dsearch"><input id="mq" placeholder="ابحث عن قصيدة أو شاعر…" aria-label="بحث" onkeydown="if(event.key==='Enter'){UI.msearch(this.value)}"/></div>
     <div id="mauth" class="mauth"></div>
+    <a class="drawer-dl" href="download.html">⬇ تحميل التطبيق</a>
     <nav class="dnav">
       <a href="#/" data-r="/" onclick="UI.menu(false)"><span class="di">🏠</span>الرئيسية</a>
       <a href="#/sections" data-r="/sections" onclick="UI.menu(false)"><span class="di">📚</span>الأقسام</a>
@@ -900,7 +904,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-2225';
+const BUILD = '2026-12-19-2230';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
