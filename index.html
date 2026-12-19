@@ -403,7 +403,7 @@ const Auth = {
       const j = await r.json();
       if(!r.ok) throw new Error(this.err(j));
       this.save(j);
-      if(this.mode==='up' && name){ await this.saveProfile(name); }
+      if(this.mode==='up' && name){ await this.saveProfile(name); try{ await Store.all(); }catch(e){} }
       UI.close('authModal'); UI.toast(this.mode==='up' ? 'ديوانك جاهز — ابدأ بأول قصيدة' : 'أهلًا بك');
       await this.checkAdmin();
       if(this.mode==='up'){ location.hash='#/dashboard'; } else { App.route(); }
@@ -431,6 +431,7 @@ const Auth = {
         method:'PATCH', headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.user.idToken},
         body:JSON.stringify({fields:F({name, email:this.user.email, createdAt:new Date().toISOString()})})
       });
+      try{ await Store.all(); }catch(e){}
     }catch(e){}
   },
   async checkAdmin(){
@@ -473,7 +474,14 @@ const Dash = {
     const title=$('#pTitle').value.trim(), body=$('#pBody').value.trim(), slug=$('#pSection').value;
     const sec = Store.sections.find(s=>s.slug===slug)||{};
     const prof = Store.poets.find(p=>p.id===Auth.user.uid);
-    const name = (prof&&prof.name) || Auth.user.name || Auth.user.email.split('@')[0];
+    let name = (prof&&prof.name) || Auth.user.name || '';
+    if(!name){
+      try{
+        const pr = await fetch(`${FS}/poets/${Auth.user.uid}?key=${CFG.apiKey}`,{headers:{'Authorization':'Bearer '+Auth.user.idToken}});
+        if(pr.ok){ const pd = await pr.json(); name = (pd.fields&&pd.fields.name&&pd.fields.name.stringValue)||''; }
+      }catch(e){}
+    }
+    if(!name) name = Auth.user.email.split('@')[0];
     try{
       const r = await fetch(`${FS}/subs?key=${CFG.apiKey}`,{
         method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
