@@ -1,8 +1,8 @@
 {
- "versionCode": 19,
- "versionName": "1.13.1",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.1.apk",
- "notes": "v1.13.1 — فتح فوري من المحتوى المدمج + أزرار الدخول في القائمة على الموبايل",
- "build": "2026-12-19-2205",
+ "versionCode": 20,
+ "versionName": "1.13.2",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.2.apk",
+ "notes": "v1.13.2 — لوجو الريشة في الهيدر، الإشعارات وحسابي في الشريط السفلي، رقم الإصدار",
+ "build": "2026-12-19-2210",
  "site": "1"
 }
