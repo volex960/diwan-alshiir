@@ -986,7 +986,9 @@ const Auth = {
   },
   async submit(e){
     e.preventDefault();
-    const email=$('#auEmail').value.trim(), pass=$('#auPass').value, name=$('#auName').value.trim();
+    const rawU=$('#auEmail').value.trim();
+    const email = rawU.indexOf('@')>=0 ? rawU.toLowerCase() : rawU.toLowerCase().replace(/\s+/g,'')+'@diwan-alshiir.app';
+    const pass=$('#auPass').value, name=$('#auName').value.trim();
     const url = this.mode==='in' ? `${IDP}:signInWithPassword?key=${CFG.apiKey}` : `${IDP}:signUp?key=${CFG.apiKey}`;
     $('#auBtn').disabled=true; $('#auBtn').innerHTML='<span class="spin"></span>';
     try{
@@ -1031,7 +1033,7 @@ const Auth = {
     if(!this.user) return;
     try{
       const r = await fetch(`${FS}/admins/${this.user.uid}?key=${CFG.apiKey}`,{headers:{'Authorization':'Bearer '+this.user.idToken}});
-      this.admin = r.ok || (this.user && this.user.email && this.user.email.toLowerCase()==='ahmedalghazali215@gmail.com');
+      this.admin = r.ok || (this.user && this.user.email && this.user.email.toLowerCase()==='ahmedalghazali215@gmail.com' || this.user.email.toLowerCase()==='admin@diwan-alshiir.app');
     }catch(e){}
     if(this.admin) UI.toast('أنت مسجّل كأدمن');
   },

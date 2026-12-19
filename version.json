@@ -1,8 +1,8 @@
 {
- "versionCode": 28,
- "versionName": "1.13.10",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.10.apk",
- "notes": "v1.13.10 — شاشة بداية ٥ ثواني مع رقم الإصدار، بحث عربي بيلاقي الأسماء بالهمزات والمسافات، الشاعرة هناء علي، وإيميل الأدمن",
- "build": "2026-12-19-2245",
+ "versionCode": 29,
+ "versionName": "1.13.11",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.11.apk",
+ "notes": "v1.13.11 — دخول admin، إصلاح تسجيل الدخول (referer)، شعر هناء علي كاملًا، وقسمان جديدان: شعر حديث وشعراء اتحاد كتاب مصر",
+ "build": "2026-12-19-2300",
  "site": "1"
 }
