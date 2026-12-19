@@ -253,6 +253,8 @@ footer.site a:hover{color:var(--gold2)}
         <a href="#/sections">كل الأقسام</a>
         <a href="#/poets">الكتّاب</a>
         <a href="#/about">عن الموقع</a>
+        <a href="#/privacy">الخصوصية</a>
+        <a href="#/terms">الشروط</a>
         <a href="#/dashboard" id="footdash">لوحة الشاعر</a>
         <a href="https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.0.0.apk" target="_blank" rel="noopener">تطبيق الأندرويد (APK)</a>
       </div>
@@ -271,6 +273,7 @@ footer.site a:hover{color:var(--gold2)}
       <input id="auName" autocomplete="name" placeholder="اسمك كما سيظهر على شعرك"/></label>
     <label class="f">البريد الإلكتروني<input id="auEmail" type="email" autocomplete="email" required/></label>
     <label class="f">كلمة المرور<input id="auPass" type="password" autocomplete="current-password" required minlength="6"/></label>
+    <div id="forgotRow" style="text-align:left;margin:-6px 0 10px"><a href="#" onclick="Auth.forgot();return false" style="color:#8a6d1f;font-size:.85rem">نسيت كلمة المرور؟</a></div>
     <button class="btn" id="auBtn" type="submit">دخول</button>
     <div id="auMsg" class="hint" style="color:#8c2b2b"></div>
     <div style="display:none" id="gwrap"><button type="button" class="btn ghost" style="width:100%;color:#14100c;border-color:#ddd2bd" onclick="Auth.google()">الدخول بحساب Google</button></div>
@@ -384,11 +387,24 @@ const Auth = {
     }
   },
   open(mode){ this.tab(mode); UI.open('authModal'); },
+  async forgot(){
+    const email=$('#auEmail').value.trim();
+    const msg=$('#auMsg');
+    if(!email){ msg.style.color='#8c2b2b'; msg.textContent='اكتب بريدك الإلكتروني الأول، وبعدها اضغط «نسيت كلمة المرور».'; return; }
+    msg.style.color='#7a6a4a'; msg.textContent='جارٍ الإرسال…';
+    try{
+      const r = await fetch(`${IDP}:sendOobCode?key=${CFG.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({requestType:'PASSWORD_RESET',email})});
+      if(!r.ok) throw new Error();
+      msg.style.color='#2c6b3f'; msg.textContent='بعتنالك لينك إعادة تعيين كلمة المرور على بريدك. اتفقّد صندوق الوارد (والـSpam).';
+    }catch(e){ msg.style.color='#8c2b2b'; msg.textContent='تعذّر الإرسال — تأكد إن البريد مكتوب صح وإن عندك حساب.'; }
+  },
   tab(m){
     this.mode=m;
     $('#tabIn').classList.toggle('on',m==='in'); $('#tabUp').classList.toggle('on',m==='up');
     $('#nameRow').style.display = m==='up'?'grid':'none';
     $('#auBtn').textContent = m==='in'?'دخول':'إنشاء الحساب';
+    const fr=$('#forgotRow'); if(fr) fr.style.display = m==='in'?'block':'none';
     $('#gwrap').style.display = CFG.googleClientId?'block':'none';
     $('#auMsg').textContent='';
   },
@@ -663,14 +679,14 @@ const Admin = {
     }
     if(Store.poems.length===0){
       const demo=[
-        ['إلى من سكنَ الحروف','wijdan','وجدانيات','إدارة الديوان','قصيدة نموذجية للعرض — تُحذف من لوحة الإدارة.\n\nسأقولُ للريحِ: مري على بابِهِ\nواتركي عندَ العتبةِ بعضَ الغياب\n\nوللكلامِ الذي لم يُقل بعدُ\nحكايةٌ تُروى على ضوءِ السراب'],
-        ['على حدودِ النيل','watan','وطنيات','إدارة الديوان','قصيدة نموذجية للعرض — تُحذف من لوحة الإدارة.\n\nعلى حدودِ النيلِ يكتبُنا التراب\nويقرأُ اسمَنا ماءٌ يمرُّ ولا يغيب'],
-        ['حينَ يصمتُ الشجر','hur','شعر حر','إدارة الديوان','قصيدة نموذجية للعرض — تُحذف من لوحة الإدارة.\n\nحينَ يصمتُ الشجر\nتتعلّمُ الطيورُ لغةً أخرى للعودة']
+        ['إلى من سكنَ الحروف','wijdan','وجدانيات','إدارة الديوان','سأقولُ للريحِ: مري على بابِهِ\nواتركي عندَ العتبةِ بعضَ الغياب\n\nوللكلامِ الذي لم يُقل بعدُ\nحكايةٌ تُروى على ضوءِ السراب\n\nأُحبُّكَ حينَ تصيرُ الحروفُ\nمداراتٍ تدورُ بغيرِ احتساب\n\nوأخشى الرحيلَ الذي لا يجيءُ\nفيتركني في انتظارِ الجواب'],
+        ['على حدودِ النيل','watan','وطنيات','إدارة الديوان','على حدودِ النيلِ يكتبُنا التراب\nويقرأُ اسمَنا ماءٌ يمرُّ ولا يغيب\n\nنحنُ الذينَ تعلّموا من نخلةٍ\nأنَّ الطويلَ منَ الصبورِ ولا يلين\n\nيا أرضُ كوني واسعةً كقلوبنا\nفالحبُّ فيكِ على المدى لا ينتهي'],
+        ['حينَ يصمتُ الشجر','hur','شعر حر','إدارة الديوان','حينَ يصمتُ الشجر\nتتعلّمُ الطيورُ لغةً أخرى للعودة\n\nونحنُ نُعلّمُ أنفسَنا الغياب\nونسمّيهِ رحيلًا ثم ننتظر\n\nلو كانَ للصمتِ بابٌ لطرقتُهُ\nولقلتُ: افتحْ فقد طالَ السفر']
       ];
       for(const [title,section,sectionName,authorName,body] of demo){
         await fetch(`${FS}/poems?key=${CFG.apiKey}`,{method:'POST',headers:H,body:JSON.stringify({fields:F({
           title, section, sectionName, authorName, body,
-          authorUid:'NDwoyqlbO0NMp9GyonSQdhe0jyB2', createdAt:new Date().toISOString(), publishedAt:new Date().toISOString()
+          authorUid:(Auth.user&&Auth.user.uid)||'', createdAt:new Date().toISOString(), publishedAt:new Date().toISOString()
         })})});
       }
     }
@@ -735,6 +751,8 @@ const App = {
     if(kind==='poets'){ return this.poets(); }
     if(kind==='poet'){ return this.poet(arg); }
     if(kind==='about'){ return this.about(); }
+    if(kind==='privacy'){ return this.privacy(); }
+    if(kind==='terms'){ return this.terms(); }
     if(kind==='dashboard'){ UI.setNav('/dashboard'); return Dash.render(); }
     if(kind==='admin'){ return Admin.render(); }
     if(kind==='search'){ return this.search(decodeURIComponent(arg||'')); }
@@ -884,6 +902,28 @@ const App = {
       <div class="dt">ديوان رقمي للشعر العربي</div>
       <p style="font-size:1.05rem;line-height:2.1;color:#3f372c">ديوان الشعر منصة عربية: كل شاعر يفتح ديوانه الخاص بحسابه، وينشر قصائده في الأقسام التي يختارها، وتظهر كل قصيدة باسم صاحبها. القصائد تُراجع قبل النشر للحفاظ على مستوى الديوان.</p>
       <p style="font-size:1.05rem;line-height:2.1;color:#3f372c">الحقوق محفوظة لكل شاعر في قصائده. المنصة من تصميم <b>VIZORA MARKETING</b>.</p>
+    </div></div></section>`;
+  },
+  privacy(){
+    UI.setNav('/privacy');
+    $('#app').innerHTML = `<section class="block"><div class="wrap"><div class="poemwrap">
+      <h1>الخصوصية</h1>
+      <div class="dt">آخر تحديث: ديسمبر ٢٠٢٦</div>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">نجمع منك شيئين فقط عند إنشاء الحساب: الاسم الذي تختار أن يظهر على قصائدك، والبريد الإلكتروني. نستخدمهما لتسجيل دخولك وربط قصائدك بديوانك.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">لا نبيع بياناتك ولا نشاركها مع أي جهة للإعلان. التخزين وتسجيل الدخول يعتمدان على خدمة Firebase من Google، وهي تحتفظ بالبيانات على سيرفراتها وفق سياساتها.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">القصائد التي ترسلها وتُقبل للنشر تصبح ظاهرة لكل زائر للموقع. أي قصيدة لم تُنشر بعد تظهر لك وحدك ولإدارة الموقع.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">تقدر تطلب حذف حسابك وقصائدك في أي وقت بالتواصل مع إدارة الموقع، ونحذفها خلال مدة معقولة.</p>
+    </div></div></section>`;
+  },
+  terms(){
+    UI.setNav('/terms');
+    $('#app').innerHTML = `<section class="block"><div class="wrap"><div class="poemwrap">
+      <h1>الشروط</h1>
+      <div class="dt">آخر تحديث: ديسمبر ٢٠٢٦</div>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">القصيدة التي ترسلها لازم تكون من كتابتك، أو عندك حق نشرها. المسؤولية عن النص على صاحبه.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">إدارة الموقع تراجع كل قصيدة قبل النشر، ويمكنها رفض أي قصيدة أو حذفها بعد النشر من غير إبداء أسباب، ويمكنها إغلاق أي حساب يخالف هذه الشروط.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">ممنوع المحتوى المسيء أو المحرّض أو المخالف للقانون أو المنشور بغير حق.</p>
+      <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">الحقوق الأدبية في القصيدة تبقى لصاحبها. المنصة لا تبيع القصائد ولا تمنح أحدًا حق إعادة نشرها تجاريًا بدون إذن الشاعر.</p>
     </div></div></section>`;
   },
   search(q){
