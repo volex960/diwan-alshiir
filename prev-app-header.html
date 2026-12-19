@@ -28,9 +28,21 @@
   .stats div{text-align:center}
   .stats b{display:block;color:var(--gold);font-size:19px}
   .stats span{color:var(--muted);font-size:11px}
+  .cards{padding:10px 12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .cd{background:#fff;border:1px solid rgba(20,16,12,.08);border-radius:14px;overflow:hidden}
+  .cd .th{height:66px;background:linear-gradient(140deg,#221b14,#3a2c1b);position:relative}
+  .cd .tg{position:absolute;bottom:8px;inset-inline-start:8px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;border-radius:20px;padding:3px 9px}
+  .cd .in{padding:10px 12px 12px}
+  .cd b{font-size:14px;color:var(--ink)}
+  .cd p{margin:4px 0 6px;font-size:11px;color:#6b5d49;line-height:1.6}
+  .cd i{font-size:10px;color:var(--muted);font-style:normal}
   .bnav{margin-top:auto;background:#fff;display:flex;border-top:1px solid rgba(20,16,12,.08);padding:6px 0}
   .bnav div{flex:1;text-align:center;font-size:10px;color:var(--muted);padding:6px 0 4px}
-  .bnav div span{display:block;font-size:15px;margin-bottom:2px}
+  .bnav div img{width:22px;height:22px;display:block;margin:0 auto 3px;opacity:.55}
+  .bnav div.on img{opacity:1}
+  .bnav .bell{display:block;font-size:14px;margin:0 auto 2px;opacity:.55;font-weight:400}
+  .bnav div.on .bell{opacity:1}
+  .bnav .l{display:block;font-size:10px}
   .bnav div.on{color:var(--gold);font-weight:700}
   /* ===== السبلاش ===== */
   .splash{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative}
@@ -60,12 +72,16 @@
       <p>افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد.</p>
     </div>
     <div class="stats"><div><b>428</b><span>قصيدة</span></div><div><b>58</b><span>شاعر</span></div><div><b>2</b><span>قسم</span></div></div>
+    <div class="cards">
+      <div class="cd"><div class="th"><span class="tg">شعر فصحى</span></div><div class="in"><b>على قدر أهل العزم</b><p>على قدر أهل العزم تأتي العزائم وتأتي على قدر الكرام المكارم</p><i>المتنبي · 19 ديسمبر 2026</i></div></div>
+      <div class="cd"><div class="th"><span class="tg">شعر فصحى</span></div><div class="in"><b>أجرتنا إن الخطوب تنوب</b><p>أجرتنا إن المنازل قريب وإنا مقيم ما أقام عسيب</p><i>امرؤ القيس · 19 ديسمبر 2026</i></div></div>
+    </div>
     <div class="bnav">
-      <div class="on"><span>🏠</span>الرئيسية</div>
-      <div><span>▦</span>الأقسام</div>
-      <div><span>✒️</span>الشعراء</div>
-      <div><span>🔔</span>الإشعارات</div>
-      <div><span>👤</span>حسابي</div>
+      <div class="on"><img src="ic_home.png" alt=""/><span class="l">الرئيسية</span></div>
+      <div><img src="ic_grid.png" alt=""/><span class="l">الأقسام</span></div>
+      <div><img src="ic_poets.png" alt=""/><span class="l">الشعراء</span></div>
+      <div><b class="bell">🔔</b><span class="l">الإشعارات</span></div>
+      <div><img src="ic_user.png" alt=""/><span class="l">حسابي</span></div>
     </div>
   </div>
 
