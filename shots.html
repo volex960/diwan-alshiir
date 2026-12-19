@@ -1,0 +1,104 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Diwan app screens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151310;font-family:"Noto Naskh Arabic","Amiri",serif;padding:24px;display:flex;gap:22px;justify-content:center}
+.p{width:360px;height:760px;background:#FAF6EE;border-radius:22px;overflow:hidden;position:relative;flex:0 0 auto}
+.hd{background:#14100C;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.mk{width:42px;height:42px;border-radius:50%;background:#2A2118;border:1px solid #C9A227;color:#C9A227;display:flex;align-items:center;justify-content:center;font:bold 20px "Noto Naskh Arabic",serif}
+.ht{color:#fff;font:bold 19px "Noto Naskh Arabic",serif;line-height:1.1}
+.hs{color:#E6C65C;font:10px system-ui;margin-top:2px}
+.pl{margin-inline-start:auto;color:#fff;border:1px solid #8A7A5E;border-radius:20px;padding:7px 12px;font:13px system-ui}
+.tk{height:38px;background:#221B14;display:flex;align-items:center}
+.tk b{background:#C9A227;color:#14100C;font:bold 11px system-ui;padding:8px 10px}
+.tk span{color:#F4ECDC;font:12px system-ui;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.sc{height:calc(100% - 38px - 66px - 56px);overflow:hidden}
+.hero{background:linear-gradient(135deg,#14100C,#2A2118,#14100C);text-align:center;padding:24px 20px}
+.k{color:#E6C65C;font:bold 11px system-ui;letter-spacing:.18em}
+.hero h1{color:#fff;font:bold 30px "Noto Naskh Arabic",serif;margin:6px 0}
+.hero p{color:#E7DDCA;font:12px system-ui;margin:0}
+.st{display:flex;padding:10px}
+.st div{flex:1;text-align:center}
+.st b{color:#C9A227;font:bold 22px "Noto Naskh Arabic",serif;display:block}
+.st span{color:#7B6D5B;font:11px system-ui}
+.sh{font:bold 18px "Noto Naskh Arabic",serif;color:#14100C;padding:16px 16px 6px}
+.card{background:#fff;border-radius:14px;margin:6px 16px;padding:12px 14px}
+.card .tg{color:#7C2D3A;font:bold 10px system-ui}
+.card h3{font:bold 17px "Noto Naskh Arabic",serif;margin:2px 0}
+.card .ex{color:#7B6D5B;font:12px system-ui;line-height:1.7;margin:4px 0;max-height:44px;overflow:hidden}
+.foot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.foot img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.foot span{color:#7B6D5B;font:11px system-ui}
+.btn{display:block;margin:12px 16px;background:#14100C;color:#fff;border-radius:12px;padding:14px;font:bold 15px "Noto Naskh Arabic",serif;text-align:center}
+.row{background:#fff;border-radius:14px;margin:5px 16px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.row img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.row .lt{width:46px;height:46px;border-radius:50%;background:#C9A227;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 20px "Noto Naskh Arabic",serif}
+.row b{font:bold 15px "Noto Naskh Arabic",serif;color:#14100C;display:block}
+.row small{color:#7B6D5B;font:11px system-ui}
+.row .f{margin-inline-start:auto;color:#C9A227;font:bold 12px system-ui;border:1px solid #C9A227;border-radius:9px;padding:5px 10px}
+.nv{position:absolute;bottom:0;width:100%;height:56px;background:#fff;display:flex;align-items:center;border-top:1px solid #eee}
+.nv div{flex:1;text-align:center;font:11px system-ui;color:#7B6D5B}
+.nv div.on{color:#C9A227;font-weight:700}
+.poem{padding:18px 20px;background:#FAF6EE}
+.poem .tt{font:bold 22px "Noto Naskh Arabic",serif;color:#14100C;text-align:center}
+.poem .au{color:#7C2D3A;font:bold 12px system-ui;text-align:center;margin:8px 0 14px}
+.poem .bd{font:16px/2.1 "Noto Naskh Arabic",serif;color:#2B2419;text-align:center;white-space:pre-line}
+.poem .src{border-top:1px solid #E4D9C3;margin-top:16px;padding-top:10px;color:#7B6D5B;font:11px system-ui;text-align:center}
+.msg{background:#fff;border-radius:14px;margin:6px 16px;padding:10px 14px}
+.msg .w{color:#7C2D3A;font:bold 12px system-ui}
+.msg .t{font:13px system-ui;color:#2B2419;margin-top:4px}
+.inp{margin:10px 16px;background:#fff;border:1px solid #E4D9C3;border-radius:14px;padding:12px 14px;color:#9A8B74;font:13px system-ui;display:flex;justify-content:space-between}
+.inp b{background:#C9A227;color:#14100C;border-radius:9px;padding:4px 10px;font:bold 12px system-ui}
+</style></head><body>
+
+<!-- 1: home -->
+<div class="p"><div class="hd"><div class="mk">د</div><div><div class="ht">ديوان الشعر</div><div class="hs">منصة الشعر العربي</div></div><div class="pl">حسابي</div></div>
+<div class="tk"><b>آخر الشعر الجديد</b><span>❖ عجبت أبناؤنا من فعلنا — المهلهل بن ربيعة</span></div>
+<div class="sc"><div class="hero"><div class="k">منصة الشعر العربي</div><h1>ديوان الشعر</h1><p>افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد.</p></div>
+<div class="st"><div><b>423</b><span>قصيدة</span></div><div><b>61</b><span>شاعر</span></div><div><b>8</b><span>قسم</span></div></div>
+<div class="sh">قصيدة اليوم</div>
+<div class="card"><div class="tg">شعر فصيح</div><h3>أزنبقة السفح! مالي أراك</h3><div class="ex">أزنبقة السفح! مالي أراك<br>أزنبقة السفح! مالي أراك المؤلف أبو القاسم الشابي</div>
+<div class="foot"><img src="poets/ahmad-shawqi.jpg"><span>الشابي · 19-12-2026 · 2 دقيقة قراءة</span></div></div>
+<div class="btn">💬 مجلس الديوان</div>
+<div class="sh">آخر الشعر الجديد</div>
+<div class="card"><div class="tg">شعر فصيح</div><h3>عجبت أبناؤنا من فعلنا</h3><div class="ex">عجبت أبناؤنا من فعلنا<br>إذ يعدّون ذنوبًا لم نجد</div>
+<div class="foot"><img src="poets/al-muhalhil.jpg"><span>المهلهل بن ربيعة · 19-12-2026</span></div></div>
+</div>
+<div class="nv"><div class="on">الرئيسية</div><div>الأقسام</div><div>الشعراء</div><div>حسابي</div></div></div>
+
+<!-- 2: poets -->
+<div class="p"><div class="hd"><div class="mk">د</div><div><div class="ht">ديوان الشعر</div><div class="hs">منصة الشعر العربي</div></div><div class="pl">حسابي</div></div>
+<div class="tk"><b>آخر الشعر الجديد</b><span>❖ شفيت نفسي وقومي من سراتهم — المهلهل</span></div>
+<div class="sc"><div class="sh" style="padding-top:14px">شعراء الديوان</div>
+<div class="row"><img src="poets/ahmad-shawqi.jpg"><div><b>أحمد شوقي</b><small>52 قصيدة</small></div><div class="f">+ تابع</div></div>
+<div class="row"><img src="poets/hafez-ibrahim.jpg"><div><b>حافظ إبراهيم</b><small>31 قصيدة</small></div><div class="f">+ تابع</div></div>
+<div class="row"><img src="poets/abu-nuwas.jpg"><div><b>أبو نواس</b><small>24 قصيدة</small></div><div class="f">✓ تتابعه</div></div>
+<div class="row"><img src="poets/al-mutanabbi.jpg"><div><b>المتنبي</b><small>22 قصيدة</small></div><div class="f">+ تابع</div></div>
+<div class="row"><img src="poets/al-muhalhil.jpg"><div><b>المهلهل بن ربيعة</b><small>5 قصائد</small></div><div class="f">+ تابع</div></div>
+<div class="row"><div class="lt">ن</div><div><b>النمر بن تولب</b><small>5 قصائد</small></div><div class="f">+ تابع</div></div>
+</div>
+<div class="nv"><div>الرئيسية</div><div>الأقسام</div><div class="on">الشعراء</div><div>حسابي</div></div></div>
+
+<!-- 3: poem -->
+<div class="p"><div class="hd"><div class="mk">د</div><div><div class="ht">ديوان الشعر</div><div class="hs">منصة الشعر العربي</div></div><div class="pl">حسابي</div></div>
+<div class="sc" style="height:calc(100% - 66px - 56px)"><div class="poem">
+<div class="tt">أزنبقة السفح! مالي أراك</div><div class="au">أبو القاسم الشابي · شعر فصيح · 2 دقيقة قراءة</div>
+<div class="bd">أزنبقة السفح! مالي أراك
+مُطرَّحةً كالحليّ المهينِ
+سقاكِ من الغيثِ صوبُ الغمامِ
+ونوّرَ فيكِ رياضَ الجفونِ</div>
+<div class="src">المصدر: ويكي مصدر — ar.wikisource.org</div>
+</div></div>
+<div class="nv"><div>الرئيسية</div><div>الأقسام</div><div>الشعراء</div><div>حسابي</div></div></div>
+
+<!-- 4: council -->
+<div class="p"><div class="hd"><div class="mk">د</div><div><div class="ht">ديوان الشعر</div><div class="hs">منصة الشعر العربي</div></div><div class="pl">حسابي</div></div>
+<div class="tk"><b>آخر الشعر الجديد</b><span>❖ منع الرقاد لحادث أضناني — المهلهل</span></div>
+<div class="sc"><div class="sh" style="padding-top:14px">مجلس الديوان</div>
+<div class="msg"><div class="w">أحمد الغزالي</div><div class="t">مساء الخير — رأيكم في قصيدة المتنبي الأخيرة اللي رفعناها؟</div></div>
+<div class="msg"><div class="w">سارة</div><div class="t">جميلة، بس ياريت نضيف شرح بسيط تحت كل قصيدة قديمة.</div></div>
+<div class="msg"><div class="w">محمود</div><div class="t">معاك، وخصوصًا للكلمات الغريبة.</div></div>
+<div class="inp"><span>اكتب رسالتك…</span><b>إرسال</b></div>
+</div>
+<div class="nv"><div>الرئيسية</div><div>الأقسام</div><div>الشعراء</div><div class="on">حسابي</div></div></div>
+
+</body></html>
