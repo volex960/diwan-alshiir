@@ -1,8 +1,8 @@
 {
- "versionCode": 29,
- "versionName": "1.13.11",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.11.apk",
- "notes": "v1.13.11 — دخول admin، إصلاح تسجيل الدخول (referer)، شعر هناء علي كاملًا، وقسمان جديدان: شعر حديث وشعراء اتحاد كتاب مصر",
- "build": "2026-12-19-2300",
+ "versionCode": 30,
+ "versionName": "1.13.12",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.12.apk",
+ "notes": "v1.13.12 — صورة الشاعرة هناء علي + حقل صورة لكل شاعر في لوحة الإدارة والتطبيق",
+ "build": "2026-12-19-2315",
  "site": "1"
 }

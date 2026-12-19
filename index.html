@@ -905,7 +905,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-2300';
+const BUILD = '2026-12-19-2315';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1210,6 +1210,10 @@ const Admin = {
         <button class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Admin.importFile()">استيراد قصائد</button>
       </div>
       <table class="tbl"><thead><tr><th>العنوان</th><th>الشاعر</th><th>القسم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="admtbody"></tbody></table>
+      <details style="margin-top:26px" ontoggle="if(this.open&&!this.dataset.done){this.dataset.done='1';Admin.renderPoetPhotos();}">
+        <summary style="cursor:pointer;font-weight:800;font-size:1.05rem;margin:10px 0 12px">صور الشعراء (${Store.poets.length}) — ارفع صورة أي شاعر</summary>
+        <div id="poetphotos"></div>
+      </details>
       <div id="admempty" class="empty" style="display:none">لا توجد قصائد مطابقة.</div>
 
       <h3 class="serif" style="margin:34px 0 10px">القصائد المنشورة (${Store.poems.length})</h3>
@@ -1288,6 +1292,51 @@ const Admin = {
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
       body:JSON.stringify({fields:F({status:'rejected'})})});
     UI.toast('تم الرفض'); Admin.render();
+  },
+  pp:{},
+  async renderPoetPhotos(){
+    const box=$('#poetphotos'); if(!box) return;
+    const list=Store.poets.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+    box.innerHTML = `<div class="card" style="padding:14px"><div style="display:grid;gap:10px">` + list.map(p=>{
+      const ph = Store.pmap && Store.pmap[p.id];
+      return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:8px">
+        <span id="pp_${esc(p.id)}" style="width:44px;height:44px;border-radius:50%;overflow:hidden;background:#efe7d8;display:flex;align-items:center;justify-content:center;font-weight:800;color:#7b6d5b">${ph?`<img src="${esc(ph)}" style="width:100%;height:100%;object-fit:cover"/>`:esc((p.name||'?').slice(0,1))}</span>
+        <b style="min-width:130px">${esc(p.name||'')}</b>
+        <input type="file" accept="image/*" onchange="Admin.pickPoetPhoto('${esc(p.id)}',this)" style="font-size:.8rem"/>
+        <input class="fbtn" id="ppu_${esc(p.id)}" placeholder="أو رابط صورة" value="${esc(p.photo&&p.photo.indexOf('http')===0?p.photo:'')}" style="height:34px;padding:0 10px;min-width:180px;font-size:.8rem"/>
+        <button class="btn sm" onclick="Admin.savePoetPhoto('${esc(p.id)}')">حفظ</button>
+      </div>`;
+    }).join('') + `</div></div>`;
+  },
+  pickPoetPhoto(id, inp){
+    const f=inp.files && inp.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const S=240, c=document.createElement('canvas'); c.width=S; c.height=S;
+        const g=c.getContext('2d'); const m=Math.min(img.width,img.height);
+        g.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
+        const data=c.toDataURL('image/jpeg',0.72);
+        Admin.pp[id]=data;
+        const cell=document.getElementById('pp_'+id);
+        if(cell) cell.innerHTML=`<img src="${data}" style="width:100%;height:100%;object-fit:cover"/>`;
+        UI.toast('الصورة جاهزة — اضغط حفظ');
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  },
+  async savePoetPhoto(id){
+    if(!Auth.admin) return;
+    const urlEl=document.getElementById('ppu_'+id);
+    const val=(Admin.pp[id]||'').trim() || (urlEl?urlEl.value.trim():'');
+    if(!val){ UI.toast('اختر صورة أو الصق رابطها'); return; }
+    const r=await fetch(`${FS}/poets/${id}?key=${CFG.apiKey}`,{method:'PATCH',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
+      body:JSON.stringify({fields:F({photo:val})})});
+    if(r.ok){ UI.toast('تم حفظ صورة الشاعر'); Admin.pp[id]=''; await Store.reload(); Admin.renderPoetPhotos(); }
+    else UI.toast('تعذّر الحفظ — جرّب تاني');
   },
   async saveSettings(){
     if(!Auth.admin) return;
