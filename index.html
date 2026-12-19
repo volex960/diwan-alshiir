@@ -298,6 +298,10 @@ footer.site a:hover{color:var(--gold2)}
 .ctext{margin-top:4px;line-height:1.9;white-space:pre-wrap;color:#2b2419}
 .cimg{max-width:min(320px,100%);border-radius:10px;margin-top:8px;display:block;cursor:pointer}
 .cdel{background:none;border:0;color:#8c2b2b;font-size:.75rem;cursor:pointer;padding:4px 0}
+.tkbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.tk{min-width:38px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;font-family:"Amiri",serif;font-size:1.15rem;color:#3f372c;cursor:pointer;line-height:1}
+.tk:hover{background:#f3ecd9;border-color:var(--gold)}
+.tkhint{font-size:.72rem;color:#8b8271;margin-inline-start:6px}
 .composer{margin-top:12px}
 .composer textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:1rem;resize:vertical}
 .cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -477,7 +481,20 @@ footer.site a:hover{color:var(--gold2)}
   <form class="form" onsubmit="return Dash.submitPoem(event)">
     <label class="f">عنوان القصيدة<input id="pTitle" required maxlength="120"/></label>
     <label class="f">القسم<select id="pSection" required></select></label>
-    <label class="f">نص القصيدة<textarea id="pBody" required placeholder="اكتب القصيدة هنا… كل سطر كما تريده أن يظهر"></textarea></label>
+    <label class="f">نص القصيدة</label>
+    <div class="tkbar" id="tkbar">
+      <button type="button" class="tk" onclick="Dash.tk('\u064E')" title="فتحة">َ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u064F')" title="ضمة">ُ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u0650')" title="كسرة">ِ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u0651')" title="شدة">ّ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u0652')" title="سكون">ْ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u064B')" title="تنوين فتح">ً</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u064C')" title="تنوين ضم">ٌ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u064D')" title="تنوين كسر">ٍ</button>
+      <button type="button" class="tk" onclick="Dash.tk('\u0640')" title="تطويل">ـ</button>
+      <span class="tkhint">اضغط على الحركة بعد تحريك المؤشر</span>
+    </div>
+    <textarea id="pBody" required placeholder="اكتب القصيدة هنا… كل سطر كما تريده أن يظهر"></textarea>
     <div style="margin:-4px 0 10px"><button type="button" class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Proof.run()">تصحيح لغوي</button></div>
     <div id="pProof"></div>
     <button class="btn" type="submit">إرسال للمراجعة</button>
@@ -749,7 +766,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1429';
+const BUILD = '2026-12-19-1434';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -910,6 +927,13 @@ const Auth = {
 
 /* ================= WRITER DASHBOARD ================= */
 const Dash = {
+  tk(ch){
+    const t=$('#pBody'); if(!t) return;
+    const a=t.selectionStart||0, b=t.selectionEnd||0, v=t.value;
+    t.value = v.slice(0,a)+ch+v.slice(b);
+    t.selectionStart=t.selectionEnd=a+ch.length;
+    t.focus();
+  },
   async openPoem(){
     if(!Auth.user){ Auth.open('in'); return; }
     const sel=$('#pSection'); sel.innerHTML = Store.sections.map(s=>`<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('');
@@ -946,15 +970,32 @@ const Dash = {
     const me = Store.poets.find(p=>p.id===Auth.user.uid)||{};
     $('#pfName').value = me.name || Auth.user.name || '';
     $('#pfBio').value = me.bio || '';
+    $('#pfPrev').innerHTML = me.photo?`<img src="${esc(me.photo)}" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"/>`:'';
+  },
+  pickPhoto(inp){
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ const im=new Image();
+      im.onload=()=>{
+        const S=340, c=document.createElement('canvas'), x=Math.min(im.width,im.height);
+        c.width=S; c.height=S;
+        c.getContext('2d').drawImage(im,(im.width-x)/2,(im.height-x)/2,x,x,0,0,S,S);
+        Dash.photoPending = c.toDataURL('image/jpeg',0.78);
+        $('#pfPrev').innerHTML = `<img src="${Dash.photoPending}" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"/>`;
+      };
+      im.src=rd.result; };
+    rd.readAsDataURL(f);
   },
   async saveProfile(){
     const name=$('#pfName').value.trim(), bio=$('#pfBio').value.trim();
     if(!name) return UI.toast('اكتب اسمك');
+    const fields={name, bio, email:Auth.user.email, createdAt:new Date().toISOString()};
+    if(Dash.photoPending) fields.photo = Dash.photoPending;
     const r = await fetch(`${FS}/poets/${Auth.user.uid}?key=${CFG.apiKey}`,{method:'PATCH',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
-      body:JSON.stringify({fields:F({name, bio, email:Auth.user.email, createdAt:new Date().toISOString()})})});
+      body:JSON.stringify({fields:F(fields)})});
     if(!r.ok) return UI.toast('تعذّر الحفظ');
-    Auth.user.name = name;
+    Auth.user.name = name; Dash.photoPending = null;
     UI.toast('تم حفظ ملفك'); await Store.all(); Dash.render();
   },
   async mine(){
@@ -976,6 +1017,8 @@ const Dash = {
         <div class="form" style="max-width:560px">
           <label class="f">الاسم كما يظهر على شعرك<input id="pfName" maxlength="60"/></label>
           <label class="f">نبذة قصيرة عنك<textarea id="pfBio" style="min-height:90px" maxlength="400"></textarea></label>
+          <label class="f">صورتك الشخصية<input id="pfPhoto" type="file" accept="image/*" onchange="Dash.pickPhoto(this)"/></label>
+          <div id="pfPrev" style="margin:6px 0 12px"></div>
           <div><button class="btn sm" onclick="Dash.saveProfile()">حفظ الملف</button></div>
         </div>
       </div>
