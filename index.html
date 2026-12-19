@@ -598,6 +598,7 @@ const Admin = {
         </select>
         <button class="btn sm" onclick="Admin.render()">تحديث</button>
         <button class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Admin.setup()">تهيئة أولية</button>
+        <button class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Admin.importFile()">استيراد قصائد</button>
       </div>
       <table class="tbl"><thead><tr><th>العنوان</th><th>الشاعر</th><th>القسم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="admtbody"></tbody></table>
       <div id="admempty" class="empty" style="display:none">لا توجد قصائد مطابقة.</div>
@@ -667,6 +668,24 @@ const Admin = {
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
       body:JSON.stringify({fields:F({status:'rejected'})})});
     UI.toast('تم الرفض'); Admin.render();
+  },
+  async importFile(){
+    if(!Auth.admin) return;
+    if(!confirm('استيراد القصائد من ملف poems.json؟')) return;
+    let arr=[];
+    try{ const r=await fetch('poems.json',{cache:'no-store'}); if(!r.ok) throw new Error(); arr=await r.json(); }
+    catch(e){ UI.toast('ملف الاستيراد غير متاح'); return; }
+    const H={'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken};
+    let n=0, skip=0, bad=0;
+    for(const p of arr){
+      if(Store.poems.some(x=>x.title===p.title && x.authorUid===p.authorUid)){ skip++; continue; }
+      const now=new Date().toISOString();
+      const r=await fetch(`${FS}/poems?key=${CFG.apiKey}`,{method:'POST',headers:H,
+        body:JSON.stringify({fields:F(Object.assign({},p,{createdAt:now,publishedAt:now}))})});
+      if(r.ok) n++; else bad++;
+    }
+    UI.toast(`تم استيراد ${n}` + (skip?` · موجودة ${skip}`:'') + (bad?` · فشل ${bad}`:''));
+    await Store.all(); Admin.render();
   },
   async setup(){
     if(!Auth.admin) return;
