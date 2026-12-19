@@ -264,6 +264,20 @@ footer.site a:hover{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){.joinban h2,.endban h2,.joinban p,.endban p,.joinban .btn,.endban .btn{animation:none;color:inherit}}
 .partners a{transition:transform .2s,border-color .2s}
 .partners a:hover{transform:translateY(-2px)}
+.bookwrap{margin:6px 0 0}
+.book{display:grid;grid-template-columns:1fr;gap:0;perspective:1600px;transition:transform .26s ease,opacity .26s ease;background:#fffdf7;border:1px solid var(--cream2);border-radius:14px;box-shadow:0 22px 60px -34px rgba(0,0,0,.45);padding:8px;min-height:260px}
+.book.two{grid-template-columns:1fr 1fr}
+.book.turn-next{transform:rotateY(-14deg) translateX(-18px) scale(.985);opacity:.6}
+.book.turn-prev{transform:rotateY(14deg) translateX(18px) scale(.985);opacity:.6}
+.page{padding:18px 20px;font-family:"Amiri",serif;font-size:1.38rem;line-height:2.15;color:#241d13;position:relative;white-space:pre-wrap;text-align:center}
+.book.two .page:first-child{border-inline-start:0;border-inline-end:1px solid var(--cream2)}
+.book.two .page:before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent)}
+.book.two .page:first-child:before{inset-inline-start:0}
+.book.two .page:last-child:before{inset-inline-end:0;background:linear-gradient(270deg,rgba(0,0,0,.07),transparent)}
+.bookbar{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0 0;flex-wrap:wrap}
+.bookbar .lab{font-size:.82rem;color:var(--muted)}
+@media(max-width:899px){.book.two{grid-template-columns:1fr}.book.two #pageB{display:none}}
+@media(max-width:600px){.page{padding:14px 12px;line-height:2.05}}
 .takedown{text-align:center;color:#b9ae9a;font-size:.82rem;padding:14px 0 4px;border-top:1px solid #2a2318;margin-top:10px}
 .copy{margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;text-align:center;font-size:.82rem;color:#a99e8a}
 .copy b{color:var(--gold2)}
@@ -460,6 +474,55 @@ async function getOne(col,id){
 }
 
 /* ================= UI ================= */
+const Reader = {
+  lines: [], pages: [], i: 0, two: false, cont: false,
+  open(text){
+    this.lines = (text || '').split('\n');
+    this.i = 0; this.cont = false;
+    this.two = window.innerWidth >= 900;
+    const per = this.two ? 6 : 5;
+    const perSpread = this.two ? per * 2 : per;
+    this.pages = [];
+    for(let k = 0; k < this.lines.length; k += perSpread){ this.pages.push(this.lines.slice(k, k + perSpread)); }
+    if(!this.pages.length) this.pages = [['']];
+    const b = $('#book');
+    if(b){
+      b.classList.toggle('two', this.two);
+      b.addEventListener('touchstart', e => { this.tx = e.touches[0].clientX; }, {passive:true});
+      b.addEventListener('touchend', e => {
+        if(this.tx == null) return;
+        const dx = e.changedTouches[0].clientX - this.tx;
+        this.tx = null;
+        if(Math.abs(dx) < 45) return;
+        if(dx > 0) this.next(); else this.prev();
+      }, {passive:true});
+    }
+    this.paint();
+  },
+  paint(){
+    const a = $('#pageA'), b = $('#pageB'), n = $('#pgnum');
+    const cur = this.pages[this.i] || [];
+    if(a) a.textContent = cur.slice(0, Math.ceil(cur.length / (this.two ? 2 : 1))).join('\n');
+    if(b) b.textContent = this.two ? cur.slice(Math.ceil(cur.length / 2)).join('\n') : '';
+    if(n) n.textContent = 'صفحة ' + (this.i + 1) + ' من ' + this.pages.length;
+    const fs = localStorage.getItem('hnaa_fs');
+    document.querySelectorAll('.page').forEach(el => { if(fs) el.style.fontSize = fs + 'rem'; });
+  },
+  flip(dir){
+    const b = $('#book'); if(!b) return;
+    b.classList.add(dir > 0 ? 'turn-next' : 'turn-prev');
+    setTimeout(() => { b.classList.remove('turn-next', 'turn-prev'); }, 260);
+  },
+  next(){ if(this.i >= this.pages.length - 1){ UI.toast('آخر صفحة'); return; } this.i++; this.flip(1); this.paint(); },
+  prev(){ if(this.i <= 0){ UI.toast('أول صفحة'); return; } this.i--; this.flip(-1); this.paint(); },
+  toggle(){
+    this.cont = !this.cont;
+    const w = $('#bookwrap'), body = $('#pbody'), btn = $('#contbtn');
+    if(w) w.style.display = this.cont ? 'none' : 'block';
+    if(body) body.style.display = this.cont ? 'block' : 'none';
+    if(btn) btn.textContent = this.cont ? 'قراءة كصفحات' : 'قراءة متصلة';
+  }
+};
 const Proof = {
   dict: {'ان':'أن','اذا':'إذا','الي':'إلى','علي':'على','الذى':'الذي','التى':'التي','هاذا':'هذا','هذة':'هذه','انت':'أنت','انا':'أنا','لاكن':'لكن','انشاء':'إنشاء','هؤلا':'هؤلاء','اولائك':'أولئك','مسؤل':'مسؤول','شئ':'شيء','شئون':'شؤون','مدرسه':'مدرسة','حياه':'حياة','صلاه':'صلاة','قصه':'قصة','كلمه':'كلمة','معلمه':'معلمة','جميله':'جميلة','كبيره':'كبيرة','صغيره':'صغيرة','مشكله':'مشكلة','تجربه':'تجربة','فكره':'فكرة','صوره':'صورة','لحظه':'لحظة','دمعه':'دمعة','ابتسامه':'ابتسامة'},
   items: [],
@@ -1075,7 +1138,19 @@ const App = {
       <h1>${esc(p.title)}</h1>
       <div class="by">${poet?`<a href="#/poet/${poet.id}">${esc(p.authorName||'')}</a>`:esc(p.authorName||'')}</div>
       <div class="dt">${esc(p.sectionName||p.section||'')} · ${fmtDate(p.createdAt)}</div>
-      <div class="body" id="pbody">${esc(p.body)}</div>
+      <div class="bookwrap" id="bookwrap">
+        <div class="book" id="book">
+          <div class="page" id="pageA"></div>
+          <div class="page" id="pageB"></div>
+        </div>
+        <div class="bookbar">
+          <button class="fbtn" style="padding:0 14px" onclick="Reader.prev()">السابق</button>
+          <span id="pgnum" class="lab"></span>
+          <button class="fbtn" style="padding:0 14px" onclick="Reader.next()">التالي</button>
+          <button class="fbtn" style="padding:0 12px" id="contbtn" onclick="Reader.toggle()">قراءة متصلة</button>
+        </div>
+      </div>
+      <div class="body" id="pbody" style="display:none">${esc(p.body)}</div>
       ${p.rights?`<div class="rights">${esc(p.rights)}</div>`:''}
       ${p.sourceUrl?`<div class="src">${p.excerpt?'مقتطف — النص الكامل على ':''}<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">${esc(p.sourceName||'المصدر')}</a></div>`:''}
       <div class="foot">
@@ -1085,8 +1160,9 @@ const App = {
     ${rel.length?`<div class="shead" style="margin-top:34px"><h2>قصائد ذات صلة</h2></div><div class="grid poems">${rel.map(x=>App.card(x)).join('')}</div>`:''}
     </div></section>`;
     document.title = p.title + ' — ديوان الشعر';
+    Reader.open(p.body||'');
   },
-  font(d){ const el=$('#pbody'); if(!el) return; const cur=parseFloat(localStorage.getItem('hnaa_fs')||'1.38'); const nx=Math.min(2.1,Math.max(1.05,cur+d*0.12)); localStorage.setItem('hnaa_fs',nx); el.style.fontSize=nx+'rem'; },
+  font(d){ const cur=parseFloat(localStorage.getItem('hnaa_fs')||'1.38'); const nx=Math.min(2.1,Math.max(1.05,cur+d*0.12)); localStorage.setItem('hnaa_fs',nx); document.querySelectorAll('#pbody,.page').forEach(el=>el.style.fontSize=nx+'rem'); },
   copy(id){ const url=location.origin+location.pathname+'#/poem/'+id; navigator.clipboard.writeText(url).then(()=>UI.toast('تم نسخ الرابط')); },
   heroSearch(e){ e.preventDefault(); const v=$('#hq').value.trim(); if(v) location.hash='#/search/'+encodeURIComponent(v); return false; },
   poets(){
