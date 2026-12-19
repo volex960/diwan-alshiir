@@ -107,6 +107,11 @@ nav.main a:hover,nav.main a.on{background:rgba(201,162,39,.16);color:#fff;opacit
 .hero h1{font-family:"Amiri",serif;font-size:clamp(2.3rem,6vw,4rem);margin:.25em 0 .1em;font-weight:700}
 .hero p{max-width:640px;margin:0 auto;color:#e7ddca;font-size:1.02rem}
 .hero .cta{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rights{margin:26px 0 0;padding:12px 14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.86rem;text-align:center}
+.src{margin:8px 0 0;text-align:center;font-size:.86rem;color:var(--muted)}
+.src a{color:#8a6d1f;text-decoration:underline}
+.secdesc{max-width:720px;color:#4a4237;font-size:1rem;line-height:1.9;margin:-6px 0 24px}
+@media(max-width:600px){.rights{font-size:.8rem;line-height:1.8}}
 .ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:18px auto 0;opacity:.85}
 .ornament span{height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
@@ -187,6 +192,7 @@ footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
 footer.site h4{font-family:"Amiri",serif;color:#fff;font-size:1.15rem;margin:0 0 10px}
 footer.site a{color:#cfc4ae;font-size:.9rem;display:block;padding:3px 0}
 footer.site a:hover{color:var(--gold2)}
+.takedown{text-align:center;color:#b9ae9a;font-size:.82rem;padding:14px 0 4px;border-top:1px solid #2a2318;margin-top:10px}
 .copy{margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;text-align:center;font-size:.82rem;color:#a99e8a}
 .copy b{color:var(--gold2)}
 .empty{text-align:center;color:var(--muted);padding:50px 10px}
@@ -260,6 +266,7 @@ footer.site a:hover{color:var(--gold2)}
         <a href="https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.0.0.apk" target="_blank" rel="noopener">تطبيق الأندرويد (APK)</a>
       </div>
     </div>
+    <div class="takedown">لو أنت صاحب عمل وعايز نشيله، راسلنا على <a href="mailto:ahmedalghazali215@gmail.com" style="display:inline;color:#e6c65c">ahmedalghazali215@gmail.com</a> ونشيله في نفس اليوم.</div>
     <div class="copy">© <span id="yr"></span> ديوان الشعر — جميع الحقوق محفوظة · <b>تصميم VIZORA MARKETING</b></div>
   </div>
 </footer>
@@ -836,6 +843,7 @@ const App = {
     const list = Store.poems.filter(p=>p.section===slug);
     $('#app').innerHTML = `<section class="block"><div class="wrap">
       <div class="shead"><h2>${esc(sec.name)}</h2><span class="more">${list.length} قصيدة</span></div>
+      ${sec.desc?`<p class="secdesc">${esc(sec.desc)}</p>`:''}
       <div class="grid poems">${list.map(p=>this.card(p)).join('') || '<div class="empty">لا توجد قصائد في هذا القسم بعد.</div>'}</div>
     </div></section>`;
   },
@@ -859,6 +867,8 @@ const App = {
       <div class="by">${poet?`<a href="#/poet/${poet.id}">${esc(p.authorName||'')}</a>`:esc(p.authorName||'')}</div>
       <div class="dt">${esc(p.sectionName||p.section||'')} · ${fmtDate(p.createdAt)}</div>
       <div class="body" id="pbody">${esc(p.body)}</div>
+      ${p.rights?`<div class="rights">${esc(p.rights)}</div>`:''}
+      ${p.sourceUrl?`<div class="src">${p.excerpt?'مقتطف — النص الكامل على ':''}<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">${esc(p.sourceName||'المصدر')}</a></div>`:''}
       <div class="foot">
         <a class="btn sm ghost" style="color:#14100c;border-color:#ddd2bd" href="#/section/${esc(p.section)}">المزيد من ${esc(p.sectionName||'القسم')}</a>
       </div>
