@@ -8,8 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100C'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23C9A227' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23C9A227' stroke-width='.8' opacity='.7'/%3E%3Ctext x='33' y='44' text-anchor='middle' font-family='serif' font-size='30' fill='%23E6C65C'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#14100C">
+<meta property="og:image" content="https://volex960.github.io/diwan-alshiir/logo.png">
 <meta property="og:site_name" content="ديوان الشعر">
 <meta property="og:title" content="ديوان الشعر — منصة الشعر العربي">
 <meta property="og:description" content="افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد.">
@@ -65,7 +68,8 @@ header.site{
 .hbar{display:flex;align-items:center;gap:14px;height:70px}
 nav.main{display:none}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .mark{width:44px;height:44px;flex:0 0 44px}
+.brand .mark{width:44px;height:44px;flex:0 0 44px;object-fit:contain}
+.herologo{width:104px;height:104px;display:block;margin:0 auto 6px;filter:drop-shadow(0 12px 26px rgba(201,162,39,.28))}
 .brand b{font-family:"Amiri",serif;font-size:1.45rem;font-weight:700;letter-spacing:.5px;white-space:nowrap}
 .brand small{display:block;font-size:.66rem;color:var(--gold2);letter-spacing:2px;margin-top:-6px}
 nav.main{display:flex;gap:4px;margin-inline-start:18px;flex:1;flex-wrap:wrap}
@@ -414,14 +418,7 @@ html.dark .site{background:#0d0b07}
 <header class="site">
   <div class="wrap hbar">
     <a class="brand" href="#/">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#a5811a"/>
-        </linearGradient></defs>
-        <circle cx="32" cy="32" r="30" fill="none" stroke="url(#g1)" stroke-width="1.6"/>
-        <circle cx="32" cy="32" r="25.5" fill="none" stroke="url(#g1)" stroke-width=".8" opacity=".7"/>
-        <text x="33" y="44" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="url(#g1)">د</text>
-      </svg>
+      <img class="mark" src="logo-gold.png" alt="ديوان الشعر"/>
       <span><b>ديوان الشعر</b><small>DIWAN AL-SHI'R</small></span>
     </a>
     <nav class="main" id="nav">
@@ -864,7 +861,7 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
-const BUILD = '2026-12-19-1945';
+const BUILD = '2026-12-19-2005';
 document.addEventListener('DOMContentLoaded', function(){
   var d = document.getElementById('mobmenu');
   if(!d) return;
@@ -1449,6 +1446,7 @@ const App = {
     const st = Store.settings||{};
     $('#app').innerHTML = `
       <div class="hero"><div class="wrap inner">
+        <img class="herologo" src="logo-gold.png" alt="ديوان الشعر"/>
         <div class="kicker">منصة الشعر العربي</div>
         <h1>${esc('ديوان الشعر')}</h1>
         <p>افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد — بأقسام واضحة ومراجعة قبل النشر.</p>
