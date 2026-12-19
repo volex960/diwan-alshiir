@@ -404,9 +404,9 @@ const Auth = {
       if(!r.ok) throw new Error(this.err(j));
       this.save(j);
       if(this.mode==='up' && name){ await this.saveProfile(name); }
-      UI.close('authModal'); UI.toast('أهلًا بك، '+ (name||email));
+      UI.close('authModal'); UI.toast(this.mode==='up' ? 'ديوانك جاهز — ابدأ بأول قصيدة' : 'أهلًا بك');
       await this.checkAdmin();
-      App.route();
+      if(this.mode==='up'){ location.hash='#/dashboard'; } else { App.route(); }
     }catch(err){
       $('#auMsg').textContent = err.message;
     }finally{
@@ -516,7 +516,7 @@ const Dash = {
     const rows = await this.mine();
     const st = s => s==='published'?'<span class="pill a">منشورة</span>': s==='rejected'?'<span class="pill r">مرفوضة</span>':'<span class="pill p">قيد المراجعة</span>';
     app.innerHTML = `<section class="block"><div class="wrap">
-      <div class="shead"><h2>لوحة الشاعر</h2><div style="display:flex;gap:8px"><button class="btn ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Dash.profile()">ملفي</button><button class="btn" onclick="Dash.openPoem()">+ قصيدة جديدة</button></div></div>
+      <div class="shead"><h2>لوحة الشاعر</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" style="color:#14100c;border-color:#ddd2bd" href="#/poet/${Auth.user.uid}">ديواني</a><button class="btn ghost" style="color:#14100c;border-color:#ddd2bd" onclick="Dash.profile()">ملفي</button><button class="btn" onclick="Dash.openPoem()">+ قصيدة جديدة</button></div></div>
       <div id="profbox" style="display:none;margin-bottom:18px" class="card">
         <div class="form" style="max-width:560px">
           <label class="f">الاسم كما يظهر على شعرك<input id="pfName" maxlength="60"/></label>
@@ -858,7 +858,7 @@ const App = {
         <div class="line"><div><b>${list.length}</b><br>قصيدة</div><div><b>${secs}</b><br>قسم</div></div>
       </div>
       <div class="shead"><h2>قصائده</h2></div>
-      <div class="grid poems">${list.map(x=>this.card(x)).join('') || '<div class="empty">لا توجد قصائد منشورة لهذا الشاعر بعد.</div>'}</div>
+      <div class="grid poems">${list.map(x=>this.card(x)).join('') || '<div class="empty">لم ينشر هذا الشاعر قصائد بعد.</div>'}</div>
     </div></section>`;
   },
   about(){
