@@ -700,12 +700,14 @@ const Proof = {
   },
   skip(i){ this.items.splice(i, 1); this.run(); }
 };
+const BUILD = '2026-12-19-1408';
 const Cover = {
   init(){
     const c = $('#cover'); if(!c) return;
     let seen = false;
     try{ seen = sessionStorage.getItem('diwan_cover') === '1'; }catch(e){}
     if(seen) c.classList.add('off');
+    else setTimeout(()=>{ try{ Cover.enter(); }catch(e){} }, 3400);
   },
   enter(){
     const c = $('#cover'); if(!c) return;
@@ -1129,6 +1131,14 @@ const App = {
     try{ await Store.all(); }catch(e){ $('#app').innerHTML='<div class="wrap"><div class="empty">تعذّر تحميل الديوان — تحقّق من الاتصال.</div></div>'; }
     this.ticker(); this.footsecs();
     Cover.init();
+    (async function(){
+      try{
+        const r = await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+        const j = await r.json();
+        const b = j.build || j.version || '';
+        if(b && b !== BUILD){ location.replace(location.pathname + '?v=' + encodeURIComponent(b) + (location.hash||'')); }
+      }catch(e){}
+    })();
     window.addEventListener('hashchange',()=>this.route());
     this.route();
     $('#q').addEventListener('input',e=>{ const v=e.target.value.trim(); if(v){ location.hash='#/search/'+encodeURIComponent(v); } });
