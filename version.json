@@ -1,8 +1,8 @@
 {
- "versionCode": 26,
- "versionName": "1.13.8",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.8.apk",
- "notes": "v1.13.8 — شاشة بداية أولى ثابتة ١.٥ ثانية برقم الإصدار، سبلاش قصيرة عند الرجوع بعد ٣٠ ثانية، وثيم إطلاق بلوجو الديوان",
- "build": "2026-12-19-2235",
+ "versionCode": 27,
+ "versionName": "1.13.9",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.9.apk",
+ "notes": "v1.13.9 — شاشة البداية أول شاشة فعلاً: ١.٥ ثانية بمؤقت زمني بحت برقم الإصدار، تحميل البيانات بعد ظهورها، وثيم إطلاق بلوجو الديوان",
+ "build": "2026-12-19-2240",
  "site": "1"
 }
