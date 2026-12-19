@@ -1855,7 +1855,10 @@ const App = {
       if(sec && p.section!==sec) return false;
       if(poet && p.authorUid!==poet) return false;
       if(!q) return true;
-      return {const toks=normAr(q).split(/\s+/).filter(t=>t&&SEARCH_STOP.indexOf(t)<0);const tt=toks.length?toks:[normAr(q)];const hay=normAr((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')+' '+(p.authorName||''));return tt.every(t=>hay.indexOf(t)>=0);}
+      const toks=normAr(q).split(/\s+/).filter(t=>t&&SEARCH_STOP.indexOf(t)<0);
+      const tt=toks.length?toks:[normAr(q)];
+      const hay=normAr((p.title||'')+' '+(p.body||'')+' '+(p.authorName||''));
+      return tt.every(t=>hay.indexOf(t)>=0);
     });
     if(ord==='old') list.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
     else if(ord==='az') list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ar'));
