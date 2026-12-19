@@ -1,8 +1,8 @@
 {
- "versionCode": 21,
- "versionName": "1.13.3",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.3.apk",
- "notes": "v1.13.3 — شريط آخر الشعر في الرئيسية بس، الإشعارات تاب جنب حسابي، ملف APK باسم جديد ضد الكاش",
- "build": "2026-12-19-2215",
+ "versionCode": 23,
+ "versionName": "1.13.5",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.5.apk",
+ "notes": "v1.13.5 — سبلاش بسبينر حقيقي + تحديث داخلي تلقائي + إشعار باسم ديوان الشعر",
+ "build": "2026-12-19-2225",
  "site": "1"
 }
