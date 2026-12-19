@@ -110,6 +110,8 @@ nav.main a:hover,nav.main a.on{background:rgba(201,162,39,.16);color:#fff;opacit
 .rights{margin:26px 0 0;padding:12px 14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.86rem;text-align:center}
 .src{margin:8px 0 0;text-align:center;font-size:.86rem;color:var(--muted)}
 .src a{color:#8a6d1f;text-decoration:underline}
+.srcs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px;font-size:.85rem}
+.srcs a{color:#8a6d1f;text-decoration:underline}
 .secdesc{max-width:720px;color:#4a4237;font-size:1rem;line-height:1.9;margin:-6px 0 24px}
 @media(max-width:600px){.rights{font-size:.8rem;line-height:1.8}}
 .ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:18px auto 0;opacity:.85}
@@ -899,10 +901,11 @@ const App = {
       <div class="poetcardbig">
         <div class="avatar">${esc((p.name||'?').slice(0,1))}</div>
         <h1>${esc(p.name||'شاعر')}</h1>
-        ${p.bio?`<p style="color:#5c5142;max-width:620px;margin:10px auto 0">${esc(p.bio)}</p>`:`<p class="hint" style="margin:8px 0 0">شاعر في ديوان الشعر</p>`}
+        ${p.bio?`<p style="color:#5c5142;max-width:640px;margin:10px auto 0;line-height:1.95">${esc(p.bio)}</p>`:`<p class="hint" style="margin:8px 0 0">شاعر في ديوان الشعر</p>`}
+        ${p.src?`<div class="srcs">${p.src.split(';;').map(x=>{const [lab,url]=x.split('|');return url?`<a href="${esc(url)}" target="_blank" rel="noopener nofollow">${esc(lab)}</a>`:'';}).join('')}</div>`:''}
         <div class="line"><div><b>${list.length}</b><br>قصيدة</div><div><b>${secs}</b><br>قسم</div></div>
       </div>
-      <div class="shead"><h2>قصائده</h2></div>
+      <div class="shead"><h2>القصائد</h2></div>
       <div class="grid poems">${list.map(x=>this.card(x)).join('') || '<div class="empty">لم ينشر هذا الشاعر قصائد بعد.</div>'}</div>
     </div></section>`;
   },
