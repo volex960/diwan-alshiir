@@ -3,78 +3,82 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>معاينة هيدر وسبلاش التطبيق</title>
+<title>معاينة التطبيق 1.13.3</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 <style>
   :root{--ink:#14100C;--ink2:#221B14;--gold:#C9A227;--gold2:#E6C65C;--cream:#FAF6EE;--muted:#7B6D5B}
   *{box-sizing:border-box}
-  body{margin:0;background:#0d0a07;font-family:'Cairo',system-ui,sans-serif;display:flex;gap:26px;justify-content:center;padding:26px 18px;flex-direction:row}
-  .phone{width:360px;height:700px;background:var(--cream);border-radius:26px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column}
-  .cap{position:absolute;top:-1px;left:0;right:0;text-align:center;font-size:11px;color:#8a7a5e;letter-spacing:.5px;padding:6px 0}
-  /* ===== الهيدر ===== */
-  .head{background:var(--ink);display:flex;align-items:center;padding:12px 14px;gap:10px}
+  body{margin:0;background:#0d0a07;font-family:'Cairo',system-ui,sans-serif;display:flex;gap:20px;justify-content:center;padding:20px 14px;flex-direction:row;direction:ltr}
+  .phone{width:340px;height:660px;background:var(--cream);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 22px 54px rgba(0,0,0,.55);display:flex;flex-direction:column;direction:rtl}
+  .head{background:var(--ink);display:flex;align-items:center;padding:11px 13px;gap:9px}
   .head img{width:46px;height:46px;object-fit:contain;flex:0 0 46px}
   .head .ttl{display:flex;flex-direction:column;flex:1;min-width:0}
-  .head b{color:#fff;font-size:19px;line-height:1.2}
+  .head b{color:#fff;font-size:18px;line-height:1.2}
   .head small{color:var(--gold2);font-size:10px}
-  .ticker{background:#1b150e;display:flex;align-items:center;gap:10px;border-top:1px solid rgba(201,162,39,.25);border-bottom:1px solid rgba(201,162,39,.25)}
-  .ticker .lbl{background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;padding:8px 12px;white-space:nowrap}
-  .ticker .tr{color:#e4d9c4;font-size:11px;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hero{background:linear-gradient(160deg,#14100C,#2A2118 55%,#14100C);color:#fff;text-align:center;padding:26px 20px 22px}
-  .hero .k{color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:2px}
-  .hero h1{font-size:30px;margin:6px 0 8px}
-  .hero p{color:#E7DDCA;font-size:13px;margin:0;line-height:1.7}
-  .stats{display:flex;justify-content:center;gap:34px;padding:18px 0 6px;background:var(--cream)}
+  .ticker{background:var(--ink2);display:flex;align-items:center;gap:8px;height:36px}
+  .ticker .lbl{background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;padding:8px 10px;white-space:nowrap}
+  .ticker .tr{color:#e4d9c4;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero{background:linear-gradient(160deg,#14100C,#2A2118 55%,#14100C);color:#fff;text-align:center;padding:20px 18px 16px}
+  .hero .k{color:var(--gold2);font-size:10px;font-weight:700;letter-spacing:2px}
+  .hero h1{font-size:26px;margin:4px 0 6px}
+  .hero p{color:#E7DDCA;font-size:12px;margin:0;line-height:1.6}
+  .stats{display:flex;justify-content:center;gap:30px;padding:14px 0 4px;background:var(--cream)}
   .stats div{text-align:center}
-  .stats b{display:block;color:var(--gold);font-size:19px}
-  .stats span{color:var(--muted);font-size:11px}
-  .cards{padding:10px 12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-  .cd{background:#fff;border:1px solid rgba(20,16,12,.08);border-radius:14px;overflow:hidden}
-  .cd .th{height:66px;background:linear-gradient(140deg,#221b14,#3a2c1b);position:relative}
-  .cd .tg{position:absolute;bottom:8px;inset-inline-start:8px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;border-radius:20px;padding:3px 9px}
-  .cd .in{padding:10px 12px 12px}
-  .cd b{font-size:14px;color:var(--ink)}
-  .cd p{margin:4px 0 6px;font-size:11px;color:#6b5d49;line-height:1.6}
-  .cd i{font-size:10px;color:var(--muted);font-style:normal}
-  .bnav{margin-top:auto;background:#fff;display:flex;border-top:1px solid rgba(20,16,12,.08);padding:6px 0}
-  .bnav div{flex:1;text-align:center;font-size:10px;color:var(--muted);padding:6px 0 4px}
-  .bnav div img{width:22px;height:22px;display:block;margin:0 auto 3px;opacity:.55}
-  .bnav div.on img{opacity:1}
-  .bnav .bell{display:block;font-size:14px;margin:0 auto 2px;opacity:.55;font-weight:400}
-  .bnav div.on .bell{opacity:1}
-  .bnav .l{display:block;font-size:10px}
+  .stats b{display:block;color:var(--gold);font-size:17px}
+  .stats span{color:var(--muted);font-size:10px}
+  .cards{padding:8px 11px 10px;display:flex;flex-direction:column;gap:9px}
+  .cd{background:#fff;border:1px solid rgba(20,16,12,.08);border-radius:13px;overflow:hidden}
+  .cd .th{height:58px;background:linear-gradient(140deg,#221b14,#3a2c1b);position:relative}
+  .cd .tg{position:absolute;bottom:7px;inset-inline-start:7px;background:var(--gold);color:var(--ink);font-size:9px;font-weight:700;border-radius:20px;padding:3px 8px}
+  .cd .in{padding:8px 11px 10px}
+  .cd b{font-size:13px;color:var(--ink)}
+  .cd p{margin:3px 0 4px;font-size:10px;color:#6b5d49;line-height:1.5}
+  .cd i{font-size:9px;color:var(--muted);font-style:normal}
+  .sect{padding:12px 12px 0}
+  .sect h3{margin:0 0 10px;font-size:17px;color:var(--ink);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:4px}
+  .srow{background:#fff;border:1px solid rgba(20,16,12,.08);border-radius:13px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+  .srow b{font-size:13px;color:var(--ink)}
+  .srow span{font-size:11px;color:var(--muted)}
+  .bnav{margin-top:auto;background:#fff;display:flex;border-top:1px solid rgba(20,16,12,.08);padding:5px 0}
+  .bnav div{flex:1;text-align:center;color:var(--muted);padding:5px 0 3px}
+  .bnav img{width:21px;height:21px;display:block;margin:0 auto 2px;opacity:.5}
+  .bnav .bell{display:block;font-size:13px;margin:0 auto 1px;opacity:.5;line-height:21px}
+  .bnav .l{display:block;font-size:9px}
   .bnav div.on{color:var(--gold);font-weight:700}
-  /* ===== السبلاش ===== */
+  .bnav div.on img,.bnav div.on .bell{opacity:1}
   .splash{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative}
-  .ring{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+  .ring{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center}
   .ring .r1,.ring .r2{position:absolute;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,#F4E3A1,#D4AF37,#A9821C) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
   .ring .r1{inset:0;border-width:2.2px}
-  .ring .r2{inset:12px;border-width:1px;opacity:.7}
-  .ring .arc{position:absolute;inset:-2px;border-radius:50%;border:3px solid transparent;border-top-color:#E6C65C;border-right-color:#D4AF37;transform:rotate(-30deg)}
-  .ring img{width:112px;height:112px;object-fit:contain}
-  .splash h2{color:#fff;font-size:30px;margin:18px 0 2px;font-weight:800}
-  .splash .sub{color:var(--gold2);font-size:11px;letter-spacing:4px;margin-bottom:26px}
-  .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(201,162,39,.25);border-top-color:var(--gold);animation:sp .9s linear infinite}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  .splash .foot{position:absolute;bottom:46px;color:var(--muted);font-size:10px}
+  .ring .r2{inset:11px;border-width:1px;opacity:.7}
+  .ring img{width:106px;height:106px;object-fit:contain}
+  .splash h2{color:#fff;font-size:28px;margin:16px 0 2px;font-weight:800}
+  .splash .sub{color:var(--gold2);font-size:10px;letter-spacing:4px;margin-bottom:22px}
+  .spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(201,162,39,.25);border-top-color:var(--gold)}
+  .splash .foot{position:absolute;bottom:40px;color:var(--muted);font-size:10px}
+  .cap{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:10px;color:#c9b98e;z-index:9}
 </style>
 </head>
 <body>
+  <!-- السبلاش -->
   <div class="phone">
-    <div class="head">
-      <img src="app-logo.png" alt="لوجو ديوان الشعر"/>
-      <div class="ttl"><b>ديوان الشعر</b><small>منصة الشعر العربي</small></div>
+    <div class="splash">
+      <div class="ring"><div class="r1"></div><div class="r2"></div><img src="app-logo.png" alt=""/></div>
+      <h2>ديوان الشعر</h2>
+      <div class="sub">DIWAN AL-SHI'R</div>
+      <div class="spin"></div>
+      <div class="foot">منصة الشعر العربي</div>
     </div>
+  </div>
+
+  <!-- الرئيسية: فيها الشريط -->
+  <div class="phone">
+    <div class="head"><img src="app-logo.png" alt=""/><div class="ttl"><b>ديوان الشعر</b><small>منصة الشعر العربي</small></div></div>
     <div class="ticker"><div class="lbl">آخر الشعر الجديد</div><div class="tr">❖ أتيت أبا هند بهند ومالكا — لبيد بن ربيعة ❖ على قدر أهل العزم — المتنبي</div></div>
-    <div class="hero">
-      <div class="k">منصة الشعر العربي</div>
-      <h1>ديوان الشعر</h1>
-      <p>افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد.</p>
-    </div>
+    <div class="hero"><div class="k">منصة الشعر العربي</div><h1>ديوان الشعر</h1><p>افتح ديوانك، وانشر شعرك باسمك، واجمع قصائدك في مكان واحد.</p></div>
     <div class="stats"><div><b>428</b><span>قصيدة</span></div><div><b>58</b><span>شاعر</span></div><div><b>2</b><span>قسم</span></div></div>
     <div class="cards">
-      <div class="cd"><div class="th"><span class="tg">شعر فصحى</span></div><div class="in"><b>على قدر أهل العزم</b><p>على قدر أهل العزم تأتي العزائم وتأتي على قدر الكرام المكارم</p><i>المتنبي · 19 ديسمبر 2026</i></div></div>
-      <div class="cd"><div class="th"><span class="tg">شعر فصحى</span></div><div class="in"><b>أجرتنا إن الخطوب تنوب</b><p>أجرتنا إن المنازل قريب وإنا مقيم ما أقام عسيب</p><i>امرؤ القيس · 19 ديسمبر 2026</i></div></div>
+      <div class="cd"><div class="th"><span class="tg">شعر فصحى</span></div><div class="in"><b>على قدر أهل العزم</b><p>على قدر أهل العزم تأتي العزائم</p><i>المتنبي · 19 ديسمبر 2026</i></div></div>
     </div>
     <div class="bnav">
       <div class="on"><img src="ic_home.png" alt=""/><span class="l">الرئيسية</span></div>
@@ -85,13 +89,20 @@
     </div>
   </div>
 
+  <!-- الأقسام: من غير الشريط -->
   <div class="phone">
-    <div class="splash">
-      <div class="ring"><div class="r1"></div><div class="r2"></div><div class="arc"></div><img src="app-logo.png" alt=""/></div>
-      <h2>ديوان الشعر</h2>
-      <div class="sub">DIWAN AL-SHI'R</div>
-      <div class="spin"></div>
-      <div class="foot">منصة الشعر العربي</div>
+    <div class="head"><img src="app-logo.png" alt=""/><div class="ttl"><b>ديوان الشعر</b><small>منصة الشعر العربي</small></div></div>
+    <div class="sect">
+      <h3>أقسام الديوان</h3>
+      <div class="srow"><b>شعر فصحى</b><span>425 قصيدة</span></div>
+      <div class="srow"><b>نثر فصيح</b><span>3 قصائد</span></div>
+    </div>
+    <div class="bnav">
+      <div><img src="ic_home.png" alt=""/><span class="l">الرئيسية</span></div>
+      <div class="on"><img src="ic_grid.png" alt=""/><span class="l">الأقسام</span></div>
+      <div><img src="ic_poets.png" alt=""/><span class="l">الشعراء</span></div>
+      <div><b class="bell">🔔</b><span class="l">الإشعارات</span></div>
+      <div><img src="ic_user.png" alt=""/><span class="l">حسابي</span></div>
     </div>
   </div>
 </body>
