@@ -674,7 +674,7 @@ const Admin = {
     if(!Auth.admin) return;
     if(!confirm('استيراد القصائد من ملف poems.json؟')) return;
     let arr=[];
-    try{ const r=await fetch('poems.json',{cache:'no-store'}); if(!r.ok) throw new Error(); arr=await r.json(); }
+    try{ const r=await fetch('poems.json?v='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error(); arr=await r.json(); }
     catch(e){ UI.toast('ملف الاستيراد غير متاح'); return; }
     const H={'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken};
     let n=0, skip=0, bad=0;
