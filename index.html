@@ -625,25 +625,54 @@ function cleanBody(b){
 }
 
 const Store = {
-  poems:[], sections:[], poets:[], settings:{}, pmap:{}, loaded:false,
-  async all(){
-    let p,s,w,st;
-    try{
-      [p,s,w,st] = await Promise.all([
-        get('poems'), get('sections'), get('poets'), getOne('settings','site')
-      ]);
-      if(!p || !p.length) throw new Error('empty');
-      this.source = 'live';
-    }catch(e){
-      const j = await fetch('snapshot.json?v=' + BUILD).then(r=>r.json());
-      p = j.poems||[]; s = j.sections||[]; w = j.poets||[]; st = {}; this.source = 'snapshot';
-    }
-    this.poems = p.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>{ x.body=cleanBody(x.body); return x; });
-    this.sections = s.sort((a,b)=>(a.order||99)-(b.order||99));
-    this.poets = w.map(x=>{ if(x.photo && x.photo.indexOf('poets/')===0) x.photo='https://volex960.github.io/diwan-alshiir/'+x.photo; return x; });
+  poems:[], sections:[], poets:[], settings:{}, pmap:{}, loaded:false, source:'', _busy:false,
+  _apply(p,s,w,st,src){
+    this.poems = (p||[]).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>{ x.body=cleanBody(x.body); return x; });
+    this.sections = (s||[]).sort((a,b)=>(a.order||99)-(b.order||99));
+    this.poets = (w||[]).map(x=>{ if(x.photo && x.photo.indexOf('poets/')===0) x.photo='https://volex960.github.io/diwan-alshiir/'+x.photo; return x; });
     this.pmap = {}; this.poets.forEach(x=>{ if(x.photo) this.pmap[x.id]=x.photo; });
     this.settings = st||{};
-    this.loaded = true;
+    this.loaded = true; this.source = src;
+  },
+  /* ١) النسخة المحفوظة أولًا: المحتوى يظهر فورًا، وفايربيز مش شرط للعرض */
+  async all(){
+    try{
+      const j = await fetch('snapshot.json?v=' + BUILD).then(r=>r.json());
+      this._apply(j.poems, j.sections, j.poets, {}, 'snapshot');
+    }catch(e){
+      try{
+        const r = await Promise.all([get('poems'), get('sections'), get('poets'), getOne('settings','site')]);
+        if(r[0] && r[0].length) this._apply(r[0], r[1], r[2], r[3], 'live');
+      }catch(e2){}
+    }
+    this.refresh();
+    return this;
+  },
+  /* ٢) تحديث صامت في الخلفية — لو فشل مفيش أي أثر على الشاشة */
+  refresh(){
+    if(this._busy) return; this._busy = true;
+    (async()=>{
+      try{
+        const ctl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+        const to = ctl ? setTimeout(()=>{ try{ ctl.abort(); }catch(e){} }, 7000) : null;
+        const one = (col)=>fetch(`${FS}/${col}?key=${CFG.apiKey}&pageSize=300`, ctl?{signal:ctl.signal}:{}).then(r=>{ if(!r.ok) throw new Error('x'); return r.json(); }).then(j=>(j.documents||[]).map(toDoc));
+        const r = await Promise.all([one('poems'), one('sections'), one('poets')]);
+        if(to) clearTimeout(to);
+        if(r[0] && r[0].length){
+          this._apply(r[0], r[1], r[2], this.settings, 'live');
+          try{ if(typeof App!=='undefined' && App.liveUpdated) App.liveUpdated(); }catch(e){}
+        }
+      }catch(e){}
+      this._busy = false;
+    })();
+  },
+  /* ٣) بعد عمليات الإدارة: اقرأ الحقيقي أولًا */
+  async reload(){
+    try{
+      const r = await Promise.all([get('poems'), get('sections'), get('poets'), getOne('settings','site')]);
+      if(r[0] && r[0].length){ this._apply(r[0], r[1], r[2], r[3], 'live'); return this; }
+    }catch(e){}
+    return this.all();
   }
 };
 async function get(col){
@@ -970,7 +999,7 @@ const Auth = {
       const j = await r.json();
       if(!r.ok) throw new Error(this.err(j));
       this.save(j);
-      if(this.mode==='up' && name){ await this.saveProfile(name); try{ await Store.all(); }catch(e){} }
+      if(this.mode==='up' && name){ await this.saveProfile(name); try{ await Store.reload(); }catch(e){} }
       UI.close('authModal'); UI.toast(this.mode==='up' ? 'ديوانك جاهز — ابدأ بأول قصيدة' : 'أهلًا بك');
       await this.checkAdmin();
       if(this.mode==='up'){ location.hash='#/dashboard'; } else { App.route(); }
@@ -998,7 +1027,7 @@ const Auth = {
         method:'PATCH', headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.user.idToken},
         body:JSON.stringify({fields:F({name, email:this.user.email, createdAt:new Date().toISOString()})})
       });
-      try{ await Store.all(); }catch(e){}
+      try{ await Store.reload(); }catch(e){}
     }catch(e){}
   },
   async checkAdmin(){
@@ -1102,7 +1131,7 @@ const Dash = {
       body:JSON.stringify({fields:F(fields)})});
     if(!r.ok) return UI.toast('تعذّر الحفظ');
     Auth.user.name = name; Dash.photoPending = null;
-    UI.toast('تم حفظ ملفك'); await Store.all(); Dash.render();
+    UI.toast('تم حفظ ملفك'); await Store.reload(); Dash.render();
   },
   async mine(){
     if(!Auth.user) return [];
@@ -1243,7 +1272,7 @@ const Admin = {
       body:JSON.stringify({fields:F(poem)})});
     if(!cr.ok) return UI.toast('تعذّر النشر');
     await fetch(`${FS}/subs/${id}?key=${CFG.apiKey}`,{method:'DELETE',headers:{'Authorization':'Bearer '+Auth.user.idToken}});
-    UI.toast('تم النشر'); await Store.all(); Admin.render();
+    UI.toast('تم النشر'); await Store.reload(); Admin.render();
   },
   async reject(id){
     await fetch(`${FS}/subs/${id}?key=${CFG.apiKey}`,{method:'PATCH',
@@ -1264,7 +1293,7 @@ const Admin = {
     const r = await fetch(`${FS}/settings/site?key=${CFG.apiKey}`,{method:'PATCH',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
       body:JSON.stringify({fields:fields})});
-    if(r.ok){ UI.toast('تم حفظ الإعدادات'); await Store.all(); Admin.render(); }
+    if(r.ok){ UI.toast('تم حفظ الإعدادات'); await Store.reload(); Admin.render(); }
     else UI.toast('تعذّر الحفظ');
   },
   async importFile(){
@@ -1283,7 +1312,7 @@ const Admin = {
       if(r.ok) n++; else bad++;
     }
     UI.toast(`تم استيراد ${n}` + (skip?` · موجودة ${skip}`:'') + (bad?` · فشل ${bad}`:''));
-    await Store.all(); Admin.render();
+    await Store.reload(); Admin.render();
   },
   async setup(){
     if(!Auth.admin) return;
@@ -1318,7 +1347,7 @@ const Admin = {
       }
     }
     UI.toast('تمت التهيئة');
-    await Store.all(); Admin.render();
+    await Store.reload(); Admin.render();
   },
   async addSection(e){
     e.preventDefault();
@@ -1327,18 +1356,18 @@ const Admin = {
     await fetch(`${FS}/sections?key=${CFG.apiKey}`,{method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+Auth.user.idToken},
       body:JSON.stringify({fields:F({name, slug, order:Store.sections.length+1})})});
-    $('#secName').value=''; UI.toast('تمت الإضافة'); await Store.all(); Admin.render();
+    $('#secName').value=''; UI.toast('تمت الإضافة'); await Store.reload(); Admin.render();
     return false;
   },
   async delPoem(id){
     if(!confirm('حذف القصيدة نهائيًا؟')) return;
     await fetch(`${FS}/poems/${id}?key=${CFG.apiKey}`,{method:'DELETE',headers:{'Authorization':'Bearer '+Auth.user.idToken}});
-    UI.toast('تم الحذف'); await Store.all(); Admin.render();
+    UI.toast('تم الحذف'); await Store.reload(); Admin.render();
   },
   async delSection(id){
     if(!confirm('حذف القسم؟')) return;
     await fetch(`${FS}/sections/${id}?key=${CFG.apiKey}`,{method:'DELETE',headers:{'Authorization':'Bearer '+Auth.user.idToken}});
-    await Store.all(); Admin.render();
+    await Store.reload(); Admin.render();
   }
 };
 
@@ -1842,6 +1871,8 @@ document.addEventListener('keydown', e=>{
 });
 
 App.start();
+
+try{ App.liveUpdated = function(){ try{ this.ticker(); this.footsecs(); var h=location.hash; if(h==='' || h==='#/' || h==='#') this.route(); }catch(e){} }; }catch(e){}
 </script>
 </body>
 </html>
