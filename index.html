@@ -253,6 +253,7 @@ footer.site a:hover{color:var(--gold2)}
         <a href="#/sections">كل الأقسام</a>
         <a href="#/poets">الكتّاب</a>
         <a href="#/about">عن الموقع</a>
+        <a href="#/join">للشعراء</a>
         <a href="#/privacy">الخصوصية</a>
         <a href="#/terms">الشروط</a>
         <a href="#/dashboard" id="footdash">لوحة الشاعر</a>
@@ -753,6 +754,7 @@ const App = {
     if(kind==='about'){ return this.about(); }
     if(kind==='privacy'){ return this.privacy(); }
     if(kind==='terms'){ return this.terms(); }
+    if(kind==='join'){ return this.join(); }
     if(kind==='dashboard'){ UI.setNav('/dashboard'); return Dash.render(); }
     if(kind==='admin'){ return Admin.render(); }
     if(kind==='search'){ return this.search(decodeURIComponent(arg||'')); }
@@ -913,6 +915,39 @@ const App = {
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">لا نبيع بياناتك ولا نشاركها مع أي جهة للإعلان. التخزين وتسجيل الدخول يعتمدان على خدمة Firebase من Google، وهي تحتفظ بالبيانات على سيرفراتها وفق سياساتها.</p>
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">القصائد التي ترسلها وتُقبل للنشر تصبح ظاهرة لكل زائر للموقع. أي قصيدة لم تُنشر بعد تظهر لك وحدك ولإدارة الموقع.</p>
       <p style="font-size:1.02rem;line-height:2.1;color:#3f372c">تقدر تطلب حذف حسابك وقصائدك في أي وقت بالتواصل مع إدارة الموقع، ونحذفها خلال مدة معقولة.</p>
+    </div></div></section>`;
+  },
+  join(){
+    UI.setNav('/join');
+    $('#app').innerHTML = `<section class="hero"><div class="wrap inner">
+      <div class="kicker">للشعراء</div>
+      <h1>ديوانك الخاص، باسمك</h1>
+      <p>افتح ديوانك في دقيقة، وانشر قصائدك في أقسامها، واجمع كل ما كتبته في مكان واحد يقرأه الناس.</p>
+      <div class="cta"><button class="btn" onclick="Auth.open('up')">افتح ديوانك مجانًا</button><a class="btn ghost" href="#/poets" style="color:#f4ead6;border-color:#5a4d36">شوف دواوين الشعراء</a></div>
+    </div></section>
+    <section class="block"><div class="wrap">
+      <div class="shead"><h2>إيه اللي بياخده الشاعر</h2></div>
+      <div class="grid poems">
+        <div class="card"><h3>ديوان باسمك</h3><p>صفحة شاعر خاصة بك، فيها قصائدك وعددها، والرابط اللي تبعته لأي حد.</p></div>
+        <div class="card"><h3>أقسام واضحة</h3><p>فصحى، عامي، شعر حر، وجدانيات، وطنيات، وقصص شعرية — كل قصيدة في مكانها.</p></div>
+        <div class="card"><h3>مراجعة قبل النشر</h3><p>كل قصيدة تُراجع قبل ما تظهر، عشان مستوى المكان يفضل محترم.</p></div>
+        <div class="card"><h3>نشر في دقيقة</h3><p>تكتب القصيدة وتختار القسم وتضغط إرسال — من الموبايل أو الكمبيوتر.</p></div>
+        <div class="card"><h3>تطبيق أندرويد</h3><p>الديوان في جيبك: تطبيق أندرويد تقدر تنزّله من نفس الموقع.</p></div>
+        <div class="card"><h3>حقوقك محفوظة</h3><p>القصيدة تبقى باسم صاحبها، والمنصة ما بتبيعش القصائد ولا بتنشرها لحد تاني.</p></div>
+      </div>
+    </div></section>
+    <section class="block"><div class="wrap">
+      <div class="shead"><h2>إزاي تبدأ</h2></div>
+      <div class="grid poems">
+        <div class="card"><h3>١. سجّل</h3><p>بريد وكلمة مرور، والاسم اللي تحب يظهر على قصائدك.</p></div>
+        <div class="card"><h3>٢. اكتب</h3><p>عنوان، قسم، ونص القصيدة. تقدر تعدّل قصائدك من لوحتك.</p></div>
+        <div class="card"><h3>٣. انشر</h3><p>بعد المراجعة تظهر قصيدتك في القسم وفي صفحتك، وتوصل لقرّاء الديوان.</p></div>
+      </div>
+    </div></section>
+    <section class="block"><div class="wrap"><div class="poemwrap" style="text-align:center">
+      <h2 style="font-family:'Amiri',serif;font-size:1.9rem;margin:0 0 10px">ابدأ من النهاردة</h2>
+      <p style="color:#3f372c">التسجيل مجاني، ومفيش أي التزام. ديوانك بيبدأ من أول قصيدة.</p>
+      <div style="margin-top:18px"><button class="btn" onclick="Auth.open('up')">افتح ديوانك مجانًا</button></div>
     </div></div></section>`;
   },
   terms(){
