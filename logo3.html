@@ -67,4 +67,13 @@ body{margin:0;background:#0F0C09;font-family:"Cairo",system-ui,sans-serif;paddin
   <div class="row"><span>مقاس ٤٨px</span></div>
 </div>
 
+<script>
+document.querySelectorAll('.card').forEach(function(c){
+  var big=c.querySelector('svg.big');
+  var row=c.querySelector('.row');
+  var clone=big.cloneNode(true);
+  clone.setAttribute('class','small');
+  row.insertBefore(clone,row.firstChild);
+});
+</script>
 </body></html>
