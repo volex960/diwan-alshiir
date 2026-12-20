@@ -664,7 +664,8 @@ const Store = {
         const r = await Promise.all([one('poems'), one('sections'), one('poets')]);
         if(to) clearTimeout(to);
         if(r[0] && r[0].length){
-          this._apply(r[0], r[1], r[2], this.settings, 'live');
+          const m = this._merge(r[0], r[1], r[2]);
+          this._apply(m[0], m[1], m[2], this.settings, 'live');
           try{ if(typeof App!=='undefined' && App.liveUpdated) App.liveUpdated(); }catch(e){}
         }
       }catch(e){}
@@ -672,19 +673,22 @@ const Store = {
     })();
   },
   /* ٣) بعد عمليات الإدارة: اقرأ الحقيقي أولًا */
+  _merge(lp, ls, lw){
+    const pk = p => (p.title||'')+'|'+(p.authorUid||p.authorName||'');
+    const haveP = new Set(lp.map(pk));
+    const extraP = (this.poems||[]).filter(p=>p.keep && !haveP.has(pk(p)));
+    const haveS = new Set((ls||[]).map(s=>s.slug));
+    const extraS = (this.sections||[]).filter(s=>s.keep && !haveS.has(s.slug));
+    const haveW = new Set((lw||[]).map(w=>w.id));
+    const extraW = (this.poets||[]).filter(w=>w.keep && !haveW.has(w.id));
+    return [lp.concat(extraP), (ls||[]).concat(extraS), (lw||[]).concat(extraW)];
+  },
   async reload(){
     try{
       const r = await Promise.all([get('poems'), get('sections'), get('poets'), getOne('settings','site')]);
       if(r[0] && r[0].length){
-        // دمج: بنحافظ على الإضافات المحلية (keep) اللي لسه مش في قاعدة البيانات
-        const pk = p => (p.title||'')+'|'+(p.authorUid||p.authorName||'');
-        const haveP = new Set(r[0].map(pk));
-        const extraP = (this.poems||[]).filter(p=>p.keep && !haveP.has(pk(p)));
-        const haveS = new Set((r[1]||[]).map(s=>s.slug));
-        const extraS = (this.sections||[]).filter(s=>s.keep && !haveS.has(s.slug));
-        const haveW = new Set((r[2]||[]).map(w=>w.id));
-        const extraW = (this.poets||[]).filter(w=>w.keep && !haveW.has(w.id));
-        this._apply(r[0].concat(extraP), (r[1]||[]).concat(extraS), (r[2]||[]).concat(extraW), r[3], 'live');
+        const m = this._merge(r[0], r[1], r[2]);
+        this._apply(m[0], m[1], m[2], r[3], 'live');
         return this;
       }
     }catch(e){}
