@@ -692,7 +692,7 @@ const Store = {
     const extraS = (this.sections||[]).filter(s=>s.keep && !haveS.has(s.slug));
     const haveW = new Set((lw||[]).map(w=>w.id));
     const extraW = (this.poets||[]).filter(w=>w.keep && !haveW.has(w.id));
-    return [lp.concat(extraP), (ls||[]).concat(extraS), (lw||[]).concat(extraW)];
+    return [extraP.concat(lp), (ls||[]).concat(extraS), extraW.concat(lw||[])];
   },
   async reload(){
     try{
