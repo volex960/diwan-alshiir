@@ -1,8 +1,8 @@
 {
- "versionCode": 31,
- "versionName": "1.13.13",
- "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.13.apk",
- "notes": "v1.13.13 — كارت القصيدة بخلفية تصميمية هادية وصورة الشاعر أفاتار صغير جنب الاسم",
- "build": "2026-12-19-2320",
+ "versionCode": 32,
+ "versionName": "1.13.14",
+ "apk": "https://volex960.github.io/diwan-alshiir/diwan-alshiir-1.13.14.apk",
+ "notes": "v1.13.14 — دمج المحتوى المحلي مع قاعدة البيانات عشان مفيش قصايد تختفي لو الكوتة خلصت",
+ "build": "2026-12-20-1045",
  "site": "1"
 }
