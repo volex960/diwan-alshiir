@@ -643,7 +643,7 @@ function cleanBody(b){
 const Store = {
   poems:[], sections:[], poets:[], settings:{}, pmap:{}, loaded:false, source:'', _busy:false,
   _apply(p,s,w,st,src){
-    this.poems = (p||[]).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(x=>{ x.body=cleanBody(x.body); return x; });
+    this.poems = (p||[]).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map((x,i)=>{ x.body=cleanBody(x.body); if(!x.id) x.id='snap'+i; return x; });
     this.sections = (s||[]).sort((a,b)=>(a.order||99)-(b.order||99));
     this.poets = (w||[]).map(x=>{ if(x.photo && x.photo.indexOf('poets/')===0) x.photo='https://volex960.github.io/diwan-alshiir/'+x.photo; return x; });
     this.pmap = {}; this.poets.forEach(x=>{ if(x.photo) this.pmap[x.id]=x.photo; });
