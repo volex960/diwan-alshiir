@@ -1418,7 +1418,11 @@ const App = {
         const r = await fetch('version.json?t='+Date.now(),{cache:'no-store'});
         const j = await r.json();
         const b = j.build || j.version || '';
-        if(b && b !== BUILD){ location.replace(location.pathname + '?v=' + encodeURIComponent(b) + (location.hash||'')); }
+        if(b && b !== BUILD){
+          let key='diwan_vb_'+b;
+          let once=false; try{ once = sessionStorage.getItem(key)==='1'; }catch(e){}
+          if(!once){ try{ sessionStorage.setItem(key,'1'); }catch(e){} location.replace(location.pathname + '?v=' + encodeURIComponent(b) + (location.hash||'')); }
+        }
       }catch(e){}
     })();
     window.addEventListener('hashchange',()=>this.route());
